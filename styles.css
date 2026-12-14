@@ -522,12 +522,20 @@ section { padding: clamp(80px, 10vw, 140px) var(--pad-x); position: relative; }
   [dir="rtl"] .social-float { left: 16px; }
 }
 
-/* ---------- Moins d'animations ---------- */
+/* ---------- Moins d'animations ----------
+   Quand le téléphone demande « réduire les animations » (réglage d'accessibilité
+   ou mode économie de batterie), on garde des apparitions en fondu et le bandeau
+   défilant (plus lent), mais on supprime les déplacements et les zooms. */
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; animation-delay: 0s !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
   .preloader { display: none; }
-  .js .reveal-line { opacity: 1; transform: none; }
-  .ticker-track { animation: none; }
+  @keyframes reveal { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes fadeUp { from { opacity: 0; } to { opacity: 1; } }
+  .hero-title .reveal { transform: none; }
+  .hero-photo { animation: none; transform: none; }
+  .hero-grid, .scroll-hint-arrow, .pill i { animation: none; }
+  .js .reveal-line { transform: none; transition: opacity 1s ease; }
+  .ticker-track { animation-duration: 70s; }
+  * { scroll-behavior: auto !important; }
 }
 
 /* ---------- Impression du devis (Imprimer / PDF) ---------- */
