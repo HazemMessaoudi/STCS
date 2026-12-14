@@ -15,6 +15,7 @@ const I18N = {
     quantity: "Quantité",
     meter: "m",
     kg: "kg",
+    pieces: " pcs",
     remove: "Supprimer",
     prevImg: "Image précédente",
     nextImg: "Image suivante",
@@ -27,7 +28,8 @@ const I18N = {
     waRegion: "Gouvernorat",
     addToQuote: "+ Devis",
     addToQuoteLabel: (name) => `Ajouter ${name} au devis`,
-    seeProduct: "Voir la fiche produit"
+    seeProduct: "Voir la fiche produit",
+    hint: { length: "Périmètre à clôturer, en mètres (ex : 120)", weight: "Poids souhaité, en kg (ex : 15)", count: "Nombre de pièces (ex : 10)" }
   },
   ar: {
     currency: "د.ت",
@@ -36,6 +38,7 @@ const I18N = {
     quantity: "الكمية",
     meter: "م",
     kg: "كغ",
+    pieces: " قطعة",
     remove: "حذف",
     prevImg: "الصورة السابقة",
     nextImg: "الصورة التالية",
@@ -48,7 +51,8 @@ const I18N = {
     waRegion: "الولاية",
     addToQuote: "+ تسعيرة",
     addToQuoteLabel: (name) => `إضافة ${name} إلى التسعيرة`,
-    seeProduct: "عرض صفحة المنتج"
+    seeProduct: "عرض صفحة المنتج",
+    hint: { length: "المحيط المراد تسييجه بالمتر (مثال: 120)", weight: "الوزن المطلوب بالكغ (مثال: 15)", count: "عدد القطع (مثال: 10)" }
   }
 };
 const T = I18N[LANG];
@@ -199,6 +203,26 @@ function renderProductCard(p, { linkToPage = true } = {}) {
   ]);
 }
 
+// Grille tarifaire (page d'accueil) : toutes les lignes de prix, regroupées par produit
+function renderPriceBoard(board) {
+  STCS_PRODUCTS.forEach((p) => {
+    board.appendChild(
+      el("div", { class: "pb-block" }, [
+        el("div", { class: "pb-head" }, [
+          el("h3", {}, [el("a", { href: productPageUrl(p), text: p.name[LANG] })]),
+          el("span", { class: "pb-unit", text: `${T.currency} / ${p.unit[LANG]}` })
+        ]),
+        ...p.variants.map((v) =>
+          el("div", { class: "pb-row" }, [
+            el("span", { class: "pb-spec", text: v.spec[LANG] }),
+            el("strong", { class: "pb-price", dir: "ltr" }, [formatPrice(v.price), el("small", { text: T.currency })])
+          ])
+        )
+      ])
+    );
+  });
+}
+
 function renderQuoteOptions(select) {
   const groups = new Map();
   STCS_PRODUCTS.forEach((p) => {
@@ -206,7 +230,7 @@ function renderQuoteOptions(select) {
     if (!groups.has(label)) groups.set(label, el("optgroup", { label }));
     const og = groups.get(label);
     p.variants.forEach((v) => {
-      const perKg = p.measure === "weight" ? ` / ${p.unit[LANG]}` : "";
+      const perKg = p.measure === "weight" || p.measure === "count" ? ` / ${p.unit[LANG]}` : "";
       og.appendChild(el("option", { value: v.id, text: `${v.option[LANG]} - ${formatPrice(v.price)} ${T.currency}${perKg}` }));
     });
   });
@@ -228,11 +252,11 @@ const panierDevis = [];
 
 function lignePanier(item) {
   const { product, variant } = findVariant(item.id);
-  const isWeight = product.measure === "weight";
+  const m = product.measure;
   return {
     nom: variant.option[LANG],
-    label: isWeight ? T.quantity : T.perimeter,
-    symbol: isWeight ? T.kg : T.meter,
+    label: m === "length" ? T.perimeter : T.quantity,
+    symbol: m === "weight" ? T.kg : m === "count" ? T.pieces : T.meter,
     unite: product.cartUnit[LANG]
   };
 }
@@ -252,10 +276,12 @@ function ajouterArticleDevis() {
   if (!found) return;
   const { product, variant } = found;
 
-  // Rouleaux / panneaux : arrondi à l'unité supérieure. Fil au kg : poids exact.
+  // Rouleaux / bobines : arrondi à l'unité supérieure. Fil au kg : poids exact. Pièces : nombre entier.
   const quantite = product.measure === "weight"
     ? Math.round(valeur * 100) / 100
-    : Math.ceil(valeur / variant.cover);
+    : product.measure === "count"
+      ? Math.ceil(valeur)
+      : Math.ceil(valeur / variant.cover);
 
   panierDevis.push({
     id: variant.id,
@@ -402,6 +428,9 @@ document.addEventListener("DOMContentLoaded", () => {
     STCS_PRODUCTS.forEach((p) => productGrid.appendChild(renderProductCard(p)));
   }
 
+  const priceBoard = document.getElementById("priceBoard");
+  if (priceBoard && typeof STCS_PRODUCTS !== "undefined") renderPriceBoard(priceBoard);
+
   // Fiche produit (pages grillage-*.html, fil-*.html…)
   const productDetail = document.getElementById("productDetail");
   if (productDetail && typeof STCS_PRODUCTS !== "undefined") {
@@ -419,12 +448,13 @@ document.addEventListener("DOMContentLoaded", () => {
     if (!activeCatBtn) return;
     const activeCat = activeCatBtn.dataset.cat;
     const activeSubBtn = document.querySelector(".sub-filter-btn.is-active");
-    const activeSubCat = activeCat === "grillages" && activeSubBtn ? activeSubBtn.dataset.subcat : null;
+    const sub = activeCat === "grillages" && activeSubBtn ? activeSubBtn.dataset.subcat : "all";
+    const activeSubCat = sub === "all" ? null : sub;
 
     if (subFilterGroup) subFilterGroup.classList.toggle("is-hidden", activeCat !== "grillages");
 
     productCards.forEach((card) => {
-      const visible = card.dataset.cat === activeCat && (activeSubCat === null || card.dataset.subcat === activeSubCat);
+      const visible = (activeCat === "all" || card.dataset.cat === activeCat) && (activeSubCat === null || card.dataset.subcat === activeSubCat);
       card.hidden = !visible;
     });
   }
@@ -608,7 +638,21 @@ document.addEventListener("DOMContentLoaded", () => {
   // -----------------------------------------------------
   const modale = document.getElementById("modale-devis");
   const select = document.getElementById("devis-produit");
-  if (select && typeof STCS_PRODUCTS !== "undefined") renderQuoteOptions(select);
+  if (select && typeof STCS_PRODUCTS !== "undefined") {
+    renderQuoteOptions(select);
+    // L'indication du champ suit l'unité du produit choisi (mètres, kg ou pièces)
+    const syncHint = () => {
+      const f = findVariant(select.value);
+      const input = document.getElementById("devis-longueur");
+      if (f && input) {
+        input.placeholder = T.hint[f.product.measure];
+        input.step = f.product.measure === "count" ? "1" : "any";
+      }
+    };
+    select.addEventListener("change", syncHint);
+    select.addEventListener("stcs:sync", syncHint);
+    syncHint();
+  }
 
   const selectRegion = document.getElementById("devis-gouvernorat");
   if (selectRegion) {
@@ -620,6 +664,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const btn = e.target.closest(".spec-add");
     if (!btn || !modale || !select) return;
     select.value = btn.dataset.variant;
+    select.dispatchEvent(new Event("stcs:sync"));
     openDialog(modale, "is-open");
     const input = document.getElementById("devis-longueur");
     input.focus({ preventScroll: true });
