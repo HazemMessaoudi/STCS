@@ -22,10 +22,17 @@ const I18N = {
     showImg: (i) => `Afficher l'image ${i}`,
     galleryAlt: (i, n) => `Réalisation STCS — photo ${i} sur ${n}`,
     lightboxAlt: (i, n) => `Réalisation STCS — photo ${i} sur ${n} (agrandie)`,
-    waIntro: "Bonjour STCS, je souhaite un devis pour :\n\n",
-    waTotal: "Total estimé",
-    waName: "Nom",
+    waTitle: "*DEMANDE DE FACTURE — STCS*",
+    waNum: "Devis N°",
+    waDate: "Date",
+    waClient: "Client",
+    waTel: "Téléphone",
     waRegion: "Gouvernorat",
+    waAddr: "Adresse",
+    waTotal: "*TOTAL TTC*",
+    waConfirm: "Je confirme cette demande. Merci de me recontacter pour la livraison.",
+    needItem: "Ajoutez au moins un article à la facture.",
+    needClient: "Veuillez remplir votre nom, votre téléphone et votre gouvernorat.",
     addToQuote: "+ Devis",
     addToQuoteLabel: (name) => `Ajouter ${name} au devis`,
     seeProduct: "Voir la fiche produit",
@@ -45,10 +52,17 @@ const I18N = {
     showImg: (i) => `عرض الصورة ${i}`,
     galleryAlt: (i, n) => `إنجاز STCS — صورة ${i} من ${n}`,
     lightboxAlt: (i, n) => `إنجاز STCS — صورة ${i} من ${n} (مكبرة)`,
-    waIntro: "مرحباً STCS، أود طلب تسعيرة للمنتجات التالية:\n\n",
-    waTotal: "المجموع التقديري",
-    waName: "الاسم",
+    waTitle: "*طلب فاتورة — STCS*",
+    waNum: "رقم الفاتورة",
+    waDate: "التاريخ",
+    waClient: "الحريف",
+    waTel: "الهاتف",
     waRegion: "الولاية",
+    waAddr: "العنوان",
+    waTotal: "*المجموع بكل الأداءات*",
+    waConfirm: "أؤكد هذا الطلب. الرجاء الاتصال بي لتنسيق التوصيل.",
+    needItem: "أضف منتوجاً واحداً على الأقل إلى الفاتورة.",
+    needClient: "الرجاء إدخال الاسم، الهاتف والولاية.",
     addToQuote: "+ تسعيرة",
     addToQuoteLabel: (name) => `إضافة ${name} إلى التسعيرة`,
     seeProduct: "عرض صفحة المنتج",
@@ -297,7 +311,7 @@ function ajouterArticleDevis() {
 function afficherPanier() {
   const liste = document.getElementById("panier-liste");
   const totalPrix = document.getElementById("panier-total-prix");
-  const zonePanier = document.getElementById("zone-panier");
+  const vide = document.getElementById("panier-vide");
 
   liste.textContent = "";
   let total = 0;
@@ -305,18 +319,17 @@ function afficherPanier() {
   panierDevis.forEach((article, index) => {
     total += article.prixTotal;
     const l = lignePanier(article);
-
+    const { variant } = findVariant(article.id);
     liste.appendChild(
-      el("li", { class: "panier-item" }, [
-        el("div", {}, [
+      el("tr", {}, [
+        el("td", {}, [
           el("strong", { class: "panier-item-nom", text: l.nom }),
-          el("span", { class: "panier-item-detail" }, [
-            `${l.label}: ${article.valeur}${l.symbol} → `,
-            el("b", { text: `${article.quantite} ${l.unite}` })
-          ])
+          el("span", { class: "panier-item-detail", text: `${l.label}: ${article.valeur}${l.symbol}` })
         ]),
-        el("div", { class: "panier-item-actions" }, [
-          el("strong", { class: "panier-item-prix", dir: "ltr", text: formatTotal(article.prixTotal) }),
+        el("td", { class: "num", text: `${article.quantite} ${l.unite}` }),
+        el("td", { class: "num", dir: "ltr", text: formatTotal(variant.price) }),
+        el("td", { class: "num panier-item-prix", dir: "ltr", text: formatTotal(article.prixTotal) }),
+        el("td", { class: "num" }, [
           el("button", { type: "button", class: "panier-supprimer", "data-index": index, "aria-label": `${T.remove} — ${l.nom}`, title: T.remove, text: "×" })
         ])
       ])
@@ -324,28 +337,60 @@ function afficherPanier() {
   });
 
   totalPrix.textContent = formatTotal(total);
-  zonePanier.hidden = panierDevis.length === 0;
+  if (vide) vide.hidden = panierDevis.length > 0;
+  majBoutonEnvoi();
+}
+
+// Numéro et date du devis (un numéro par visite)
+function infosDevis() {
+  const now = new Date();
+  const pad = (n) => String(n).padStart(2, "0");
+  let num = null;
+  try { num = sessionStorage.getItem("stcs-devis-num"); } catch (e) {}
+  if (!num) {
+    num = `DV-${now.getFullYear()}${pad(now.getMonth() + 1)}${pad(now.getDate())}-${Math.floor(1000 + Math.random() * 9000)}`;
+    try { sessionStorage.setItem("stcs-devis-num", num); } catch (e) {}
+  }
+  return { num, date: `${pad(now.getDate())}/${pad(now.getMonth() + 1)}/${now.getFullYear()}` };
+}
+
+function champ(id) { return ((document.getElementById(id) || {}).value || "").trim(); }
+
+function majBoutonEnvoi() {
+  const btn = document.getElementById("devis-envoyer");
+  const ok = document.getElementById("devis-confirme");
+  if (btn) btn.disabled = !(panierDevis.length > 0 && ok && ok.checked);
 }
 
 function finaliserDemandeDevis() {
-  if (panierDevis.length === 0) return;
+  if (panierDevis.length === 0) { alert(T.needItem); return; }
 
-  let message = T.waIntro;
+  const nom = champ("devis-nom");
+  const tel = champ("devis-tel");
+  const region = champ("devis-gouvernorat");
+  const adresse = champ("devis-adresse");
+  const manquant = [["devis-nom", nom], ["devis-tel", tel], ["devis-gouvernorat", region]].find(([, v]) => !v);
+  if (manquant) {
+    alert(T.needClient);
+    document.getElementById(manquant[0]).focus();
+    return;
+  }
+
+  const { num, date } = infosDevis();
+  let message = `${T.waTitle}\n${T.waNum} : ${num}\n${T.waDate} : ${date}\n\n`;
+  message += `${T.waClient} : ${nom}\n${T.waTel} : ${tel}\n${T.waRegion} : ${region}\n`;
+  if (adresse) message += `${T.waAddr} : ${adresse}\n`;
+  message += "\n";
+
   let total = 0;
-
-  panierDevis.forEach((article) => {
+  panierDevis.forEach((article, i) => {
     const l = lignePanier(article);
-    message += `- ${l.nom} (${l.label}: ${article.valeur}${l.symbol}) => ${article.quantite} ${l.unite} : ${formatTotal(article.prixTotal)}\n`;
+    const { variant } = findVariant(article.id);
+    message += `${i + 1}) ${l.nom}\n   ${article.quantite} ${l.unite} × ${formatTotal(variant.price)} = ${formatTotal(article.prixTotal)}\n`;
     total += article.prixTotal;
   });
 
-  message += `\n${T.waTotal} : ${formatTotal(total)}`;
-
-  const nom = (document.getElementById("devis-nom") || {}).value || "";
-  const region = (document.getElementById("devis-gouvernorat") || {}).value || "";
-  if (nom.trim() || region) message += "\n";
-  if (nom.trim()) message += `\n${T.waName} : ${nom.trim()}`;
-  if (region) message += `\n${T.waRegion} : ${region}`;
+  message += `\n${T.waTotal} : ${formatTotal(total)}\n\n${T.waConfirm}`;
 
   const waUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
   window.open(waUrl, "_blank", "noopener");
@@ -686,6 +731,14 @@ document.addEventListener("DOMContentLoaded", () => {
       if (e.key === "Enter") { e.preventDefault(); ajouterArticleDevis(); }
     });
     document.getElementById("devis-envoyer").addEventListener("click", finaliserDemandeDevis);
+    const confirme = document.getElementById("devis-confirme");
+    if (confirme) confirme.addEventListener("change", majBoutonEnvoi);
+    const imprimer = document.getElementById("devis-imprimer");
+    if (imprimer) imprimer.addEventListener("click", () => window.print());
+    const { num, date } = infosDevis();
+    document.getElementById("devis-numero").textContent = num;
+    document.getElementById("devis-date").textContent = date;
+    afficherPanier();
 
     document.getElementById("panier-liste").addEventListener("click", (e) => {
       const btn = e.target.closest(".panier-supprimer");
