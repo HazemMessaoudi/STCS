@@ -231,6 +231,36 @@
     <div class="pb-cta"><button type="button" class="btn btn--primary" data-open-modal="modale-devis" aria-haspopup="dialog">Demander une facture</button></div>
   </section>
 
+  <!-- ENGAGEMENTS -->
+  <section class="pledges" aria-label="Nos engagements">
+    <div class="section-head">
+      <span class="eyebrow">Nos engagements</span>
+      <h2 class="section-title"><span class="reveal-line">Ce que nous vous <em>garantissons.</em></span></h2>
+    </div>
+    <div class="pledges-grid">
+      <article class="pledge">
+        <svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+        <h3>Produit conforme</h3>
+        <p>Ce qui est écrit sur votre facture est ce qui est livré : même grillage, même hauteur, même épaisseur de fil.</p>
+      </article>
+      <article class="pledge">
+        <svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h11v9H3zM14 9h4l3 3v3h-7"/><circle cx="7" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></svg>
+        <h3>Livraison vérifiée</h3>
+        <p>Quantités et références contrôlées avant le départ, puis vérifiées avec vous à la réception.</p>
+      </article>
+      <article class="pledge">
+        <svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="1"/><circle cx="12" cy="12" r="2.6"/><path d="M6 9v.01M18 15v.01"/></svg>
+        <h3>Paiement à la livraison</h3>
+        <p>Espèces à la livraison, virement ou chèque : vous choisissez.</p>
+      </article>
+      <article class="pledge">
+        <svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.4"/></svg>
+        <h3>24 gouvernorats livrés</h3>
+        <p>Nous livrons partout en Tunisie, du Nord au Sud.</p>
+      </article>
+    </div>
+  </section>
+
   <!-- GALERIE D'IMAGES SLIDER -->
   <section class="gallery is-light" id="gallery">
     <div class="section-head">
@@ -306,18 +336,8 @@
       </div>
     </header>
 
-    <fieldset class="doc-section devis-client">
-      <legend>Client</legend>
-      <div class="devis-client-grid">
-        <label>Nom et prénom *<input type="text" id="devis-nom" class="devis-input" placeholder="Ex : Mohamed Ben Ali" autocomplete="name" required></label>
-        <label>Téléphone *<input type="tel" id="devis-tel" class="devis-input" placeholder="Ex : 20 123 456" autocomplete="tel" inputmode="tel" dir="ltr" required></label>
-        <label>Gouvernorat de livraison *<select id="devis-gouvernorat" class="devis-input" required><option value="">Choisir…</option></select></label>
-        <label>Adresse de livraison<input type="text" id="devis-adresse" class="devis-input" placeholder="Ville, rue, repère…" autocomplete="street-address"></label>
-      </div>
-    </fieldset>
-
     <fieldset class="doc-section devis-form">
-      <legend>Ajouter un article</legend>
+      <legend>Vos articles</legend>
       <div class="devis-add-grid">
         <label>Produit
           <!-- Les options sont générées depuis products.js -->
@@ -343,12 +363,33 @@
       <p class="panier-note">Prix en dinars tunisiens, toutes taxes comprises. Livraison non incluse. Le prix final et la date de livraison vous seront confirmés par STCS sur WhatsApp.</p>
     </div>
 
+    <section id="devis-kit" class="doc-kit" hidden aria-labelledby="devis-kit-titre">
+      <h4 id="devis-kit-titre">Complétez votre clôture <span id="devis-kit-p" dir="ltr"></span></h4>
+      <p>Calculé pour votre périmètre. Décochez ce dont vous n'avez pas besoin.</p>
+      <ul id="devis-kit-liste"></ul>
+      <button type="button" id="devis-kit-ajouter" class="btn btn--secondary">+ Ajouter la sélection</button>
+    </section>
+
+    <fieldset class="doc-section devis-client">
+      <legend>Vos coordonnées</legend>
+      <div class="devis-client-grid">
+        <label>Nom et prénom *<input type="text" id="devis-nom" class="devis-input" placeholder="Ex : Mohamed Ben Ali" autocomplete="name" required></label>
+        <label>Gouvernorat de livraison *<select id="devis-gouvernorat" class="devis-input" required><option value="">Choisir…</option></select></label>
+        <label><span>Téléphone <small>(facultatif)</small></span><input type="tel" id="devis-tel" class="devis-input" placeholder="Ex : 20 123 456" autocomplete="tel" inputmode="tel" dir="ltr"></label>
+        <label><span>Adresse de livraison <small>(facultatif)</small></span><input type="text" id="devis-adresse" class="devis-input" placeholder="Ville, rue, repère…" autocomplete="street-address"></label>
+        <label><span>Société / Matricule fiscal <small>(si facture entreprise)</small></span><input type="text" id="devis-societe" class="devis-input" placeholder="Ex : Société Ben Ali — 1234567/A" autocomplete="organization"></label>
+        <label>Mode de paiement<select id="devis-paiement" class="devis-input"><option value="Espèces à la livraison">Espèces à la livraison</option><option value="Virement">Virement</option><option value="Chèque">Chèque</option></select></label>
+      </div>
+    </fieldset>
+
     <div class="doc-actions">
       <label class="doc-confirm"><input type="checkbox" id="devis-confirme"> <span>Je confirme ma demande et l'exactitude des informations ci-dessus.</span></label>
-      <div class="doc-buttons">
-        <button type="button" id="devis-imprimer" class="btn btn--secondary">Imprimer / PDF</button>
-        <button type="button" id="devis-envoyer" class="btn btn--whatsapp" disabled><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.08-.3-.15-1.26-.46-2.39-1.48-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.14.3-.35.45-.52.15-.18.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.07c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.7.63.71.22 1.36.2 1.87.12.57-.09 1.76-.72 2-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35M12.05 21.79a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.89-9.88 2.64 0 5.12 1.03 6.99 2.9a9.82 9.82 0 0 1 2.89 6.99c0 5.45-4.44 9.88-9.89 9.88m8.41-18.3A11.82 11.82 0 0 0 12.05 0C5.5 0 .16 5.34.16 11.89c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.88 11.88 0 0 0 5.68 1.45h.01c6.55 0 11.89-5.34 11.89-11.89 0-3.18-1.24-6.16-3.48-8.41Z"/></svg> Confirmer et envoyer par WhatsApp</button>
-      </div>
+    </div>
+
+    <div class="doc-bar">
+      <div class="doc-bar-total"><span>Total TTC</span><strong id="devis-bar-total" dir="ltr">0.00 DT</strong></div>
+      <button type="button" id="devis-imprimer" class="btn btn--secondary">Imprimer / PDF</button>
+      <button type="button" id="devis-envoyer" class="btn btn--whatsapp" disabled><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.08-.3-.15-1.26-.46-2.39-1.48-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.14.3-.35.45-.52.15-.18.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.07c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.7.63.71.22 1.36.2 1.87.12.57-.09 1.76-.72 2-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35M12.05 21.79a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.89-9.88 2.64 0 5.12 1.03 6.99 2.9a9.82 9.82 0 0 1 2.89 6.99c0 5.45-4.44 9.88-9.89 9.88m8.41-18.3A11.82 11.82 0 0 0 12.05 0C5.5 0 .16 5.34.16 11.89c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.88 11.88 0 0 0 5.68 1.45h.01c6.55 0 11.89-5.34 11.89-11.89 0-3.18-1.24-6.16-3.48-8.41Z"/></svg> Envoyer par WhatsApp</button>
     </div>
   </div>
 </div>

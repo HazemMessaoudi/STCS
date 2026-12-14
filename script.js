@@ -32,7 +32,11 @@ const I18N = {
     waTotal: "*TOTAL TTC*",
     waConfirm: "Je confirme cette demande. Merci de me recontacter pour la livraison.",
     needItem: "Ajoutez au moins un article à la facture.",
-    needClient: "Veuillez remplir votre nom, votre téléphone et votre gouvernorat.",
+    needClient: "Veuillez indiquer votre nom et votre gouvernorat de livraison.",
+    waSociete: "Société / MF",
+    waPaiement: "Paiement",
+    kitFor: (p) => `(pour ${p} m)`,
+    kitAdded: "Ajouté",
     addToQuote: "+ Devis",
     addToQuoteLabel: (name) => `Ajouter ${name} au devis`,
     seeProduct: "Voir la fiche produit",
@@ -62,7 +66,11 @@ const I18N = {
     waTotal: "*المجموع بكل الأداءات*",
     waConfirm: "أؤكد هذا الطلب. الرجاء الاتصال بي لتنسيق التوصيل.",
     needItem: "أضف منتوجاً واحداً على الأقل إلى الفاتورة.",
-    needClient: "الرجاء إدخال الاسم، الهاتف والولاية.",
+    needClient: "الرجاء إدخال الاسم وولاية التوصيل.",
+    waSociete: "الشركة / المعرف الجبائي",
+    waPaiement: "طريقة الدفع",
+    kitFor: (p) => `(لـ ${p} م)`,
+    kitAdded: "تمت الإضافة",
     addToQuote: "+ تسعيرة",
     addToQuoteLabel: (name) => `إضافة ${name} إلى التسعيرة`,
     seeProduct: "عرض صفحة المنتج",
@@ -297,15 +305,69 @@ function ajouterArticleDevis() {
       ? Math.ceil(valeur)
       : Math.ceil(valeur / variant.cover);
 
-  panierDevis.push({
-    id: variant.id,
-    valeur,
-    quantite,
-    prixTotal: Math.round(quantite * variant.price * 100) / 100
-  });
-
+  ajouterAuPanier(variant.id, valeur, quantite);
   input.value = "";
   afficherPanier();
+}
+
+function ajouterAuPanier(id, valeur, quantite) {
+  const { variant } = findVariant(id);
+  panierDevis.push({ id, valeur, quantite, prixTotal: Math.round(quantite * variant.price * 100) / 100 });
+}
+
+// -----------------------------------------------------
+// KIT PROPOSÉ (fil de tension, tendeurs, fil d'attache)
+// calculé à partir du périmètre total des grillages du panier
+// -----------------------------------------------------
+function perimetreGrillage() {
+  return panierDevis.reduce((p, a) => {
+    const f = findVariant(a.id);
+    return f && f.product.cat === "grillages" && f.product.measure === "length" ? p + a.valeur : p;
+  }, 0);
+}
+
+function propositionsKit() {
+  if (typeof STCS_KIT === "undefined") return [];
+  const P = perimetreGrillage();
+  if (P <= 0) return [];
+  const dejaLa = new Set(panierDevis.map((a) => a.id));
+  return STCS_KIT
+    .filter((k) => !dejaLa.has(k.id) && findVariant(k.id))
+    .map((k) => {
+      const { product, variant } = findVariant(k.id);
+      const q = k.qty(P);
+      return { id: k.id, why: k.why[LANG], nom: variant.option[LANG], quantite: q, unite: product.cartUnit[LANG], prix: Math.round(q * variant.price * 100) / 100 };
+    });
+}
+
+function afficherKit() {
+  const box = document.getElementById("devis-kit");
+  const liste = document.getElementById("devis-kit-liste");
+  if (!box || !liste) return;
+  const props = propositionsKit();
+  box.hidden = props.length === 0;
+  liste.textContent = "";
+  if (!props.length) return;
+  document.getElementById("devis-kit-p").textContent = T.kitFor(perimetreGrillage());
+  props.forEach((k) => {
+    liste.appendChild(el("li", {}, [
+      el("label", {}, [
+        el("input", { type: "checkbox", checked: "", "data-kit": k.id, "data-qty": k.quantite }),
+        el("span", { class: "kit-nom" }, [el("strong", { text: k.nom }), el("small", { text: k.why })]),
+        el("span", { class: "kit-qte", text: `${k.quantite} ${k.unite}` }),
+        el("span", { class: "kit-prix", dir: "ltr", text: formatTotal(k.prix) })
+      ])
+    ]));
+  });
+}
+
+function ajouterKit() {
+  const coches = document.querySelectorAll("#devis-kit-liste input[data-kit]:checked");
+  coches.forEach((c) => {
+    const q = Number(c.dataset.qty);
+    ajouterAuPanier(c.dataset.kit, q, q);
+  });
+  if (coches.length) afficherPanier();
 }
 
 function afficherPanier() {
@@ -337,7 +399,10 @@ function afficherPanier() {
   });
 
   totalPrix.textContent = formatTotal(total);
+  const barTotal = document.getElementById("devis-bar-total");
+  if (barTotal) barTotal.textContent = formatTotal(total);
   if (vide) vide.hidden = panierDevis.length > 0;
+  afficherKit();
   majBoutonEnvoi();
 }
 
@@ -369,7 +434,9 @@ function finaliserDemandeDevis() {
   const tel = champ("devis-tel");
   const region = champ("devis-gouvernorat");
   const adresse = champ("devis-adresse");
-  const manquant = [["devis-nom", nom], ["devis-tel", tel], ["devis-gouvernorat", region]].find(([, v]) => !v);
+  const societe = champ("devis-societe");
+  const paiement = champ("devis-paiement");
+  const manquant = [["devis-nom", nom], ["devis-gouvernorat", region]].find(([, v]) => !v);
   if (manquant) {
     alert(T.needClient);
     document.getElementById(manquant[0]).focus();
@@ -378,8 +445,12 @@ function finaliserDemandeDevis() {
 
   const { num, date } = infosDevis();
   let message = `${T.waTitle}\n${T.waNum} : ${num}\n${T.waDate} : ${date}\n\n`;
-  message += `${T.waClient} : ${nom}\n${T.waTel} : ${tel}\n${T.waRegion} : ${region}\n`;
+  message += `${T.waClient} : ${nom}\n`;
+  if (societe) message += `${T.waSociete} : ${societe}\n`;
+  if (tel) message += `${T.waTel} : ${tel}\n`;
+  message += `${T.waRegion} : ${region}\n`;
   if (adresse) message += `${T.waAddr} : ${adresse}\n`;
+  if (paiement) message += `${T.waPaiement} : ${paiement}\n`;
   message += "\n";
 
   let total = 0;
@@ -733,6 +804,8 @@ document.addEventListener("DOMContentLoaded", () => {
     document.getElementById("devis-envoyer").addEventListener("click", finaliserDemandeDevis);
     const confirme = document.getElementById("devis-confirme");
     if (confirme) confirme.addEventListener("change", majBoutonEnvoi);
+    const kitBtn = document.getElementById("devis-kit-ajouter");
+    if (kitBtn) kitBtn.addEventListener("click", ajouterKit);
     const imprimer = document.getElementById("devis-imprimer");
     if (imprimer) imprimer.addEventListener("click", () => window.print());
     const { num, date } = infosDevis();

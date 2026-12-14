@@ -174,6 +174,17 @@ const STCS_PRODUCTS = [
   }
 ];
 
+/* Kit proposé automatiquement dans la facture quand un grillage y est ajouté.
+   P = périmètre total des grillages (en mètres). Les articles déjà présents ne sont pas reproposés.
+   - Fil de tension 2,7 mm : 3 rangs × P, à environ 20 m par kg
+   - Tendeurs : 3 tous les 30 m (un par rang)
+   - Fil d'attache 1,3 mm : environ 1 kg pour 100 m (minimum 1 kg) */
+const STCS_KIT = [
+  { id: "fg-2", qty: (P) => Math.ceil((3 * P) / 20), why: { fr: "Fil de tension — 3 rangs", ar: "سلك الشد — 3 صفوف" } },
+  { id: "td-1", qty: (P) => 3 * Math.ceil(P / 30), why: { fr: "3 tendeurs tous les 30 m", ar: "3 شدّادات كل 30 م" } },
+  { id: "fg-1", qty: (P) => Math.max(1, Math.ceil(P / 100)), why: { fr: "Fil d'attache", ar: "سلك الربط" } }
+];
+
 /* Photos de la galerie « Nos Réalisations ».
    Pour chaque nom ci-dessous il faut :
    - assets/images-catalogue/<nom>.jpg          (image agrandie)
