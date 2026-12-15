@@ -109,7 +109,7 @@
       <a href="index-ar.html" hreflang="ar" lang="ar" aria-label="العربية">AR</a>
     </div>
     <button type="button" class="nav-cta" data-open-modal="modale-devis" aria-haspopup="dialog">
-      <span>Demander une facture</span>
+      <span>Demander un devis</span>
       <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
     </button>
   </div>
@@ -228,7 +228,7 @@
     <!-- Générée depuis products.js -->
     <div class="prices-board" id="priceBoard"></div>
     <p class="pb-note">Prix indicatifs TTC. Pour les grandes quantités, demandez votre devis sur WhatsApp.</p>
-    <div class="pb-cta"><button type="button" class="btn btn--primary" data-open-modal="modale-devis" aria-haspopup="dialog">Demander une facture</button></div>
+    <div class="pb-cta"><button type="button" class="btn btn--primary" data-open-modal="modale-devis" aria-haspopup="dialog">Demander un devis</button></div>
   </section>
 
   <!-- ENGAGEMENTS -->
@@ -241,7 +241,7 @@
       <article class="pledge">
         <svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
         <h3>Produit conforme</h3>
-        <p>Ce qui est écrit sur votre facture est ce qui est livré : même grillage, même hauteur, même épaisseur de fil.</p>
+        <p>Ce qui est écrit sur votre devis est ce qui est livré : même grillage, même hauteur, même épaisseur de fil.</p>
       </article>
       <article class="pledge">
         <svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h11v9H3zM14 9h4l3 3v3h-7"/><circle cx="7" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></svg>
@@ -310,7 +310,7 @@
   <button type="button" class="lightbox-btn lightbox-next" aria-label="Photo suivante">&#10095;</button>
 </div>
 
-<!-- MODALE DEVIS / FACTURE PRO FORMA -->
+<!-- MODALE DEVIS -->
 <div id="modale-devis" class="modale" role="dialog" aria-modal="true" aria-labelledby="modale-devis-titre" aria-hidden="true">
   <div class="modale-contenu devis-doc" data-lenis-prevent>
     <button type="button" class="modale-fermer" aria-label="Fermer">&times;</button>
@@ -326,8 +326,8 @@
         </div>
       </div>
       <div class="doc-meta">
-        <p class="doc-type">Devis · Facture pro forma</p>
-        <h3 id="modale-devis-titre">Demande de facture</h3>
+        <p class="doc-type">Devis</p>
+        <h3 id="modale-devis-titre">Demande de devis</h3>
         <dl>
           <dt>N°</dt><dd id="devis-numero" dir="ltr">—</dd>
           <dt>Date</dt><dd id="devis-date" dir="ltr">—</dd>
@@ -346,7 +346,7 @@
         <label>Périmètre (m), poids (kg) ou nombre de pièces
           <input type="number" id="devis-longueur" class="devis-input" min="0" step="any" inputmode="decimal">
         </label>
-        <button type="button" id="devis-ajouter" class="btn btn--secondary">+ Ajouter à la facture</button>
+        <button type="button" id="devis-ajouter" class="btn btn--secondary">+ Ajouter au devis</button>
       </div>
     </fieldset>
 
@@ -377,7 +377,7 @@
         <label>Gouvernorat de livraison *<select id="devis-gouvernorat" class="devis-input" required><option value="">Choisir…</option></select></label>
         <label><span>Téléphone <small>(facultatif)</small></span><input type="tel" id="devis-tel" class="devis-input" placeholder="Ex : 20 123 456" autocomplete="tel" inputmode="tel" dir="ltr"></label>
         <label><span>Adresse de livraison <small>(facultatif)</small></span><input type="text" id="devis-adresse" class="devis-input" placeholder="Ville, rue, repère…" autocomplete="street-address"></label>
-        <label><span>Société / Matricule fiscal <small>(si facture entreprise)</small></span><input type="text" id="devis-societe" class="devis-input" placeholder="Ex : Société Ben Ali — 1234567/A" autocomplete="organization"></label>
+        <label><span>Société / Matricule fiscal <small>(pour une entreprise)</small></span><input type="text" id="devis-societe" class="devis-input" placeholder="Ex : Société Ben Ali — 1234567/A" autocomplete="organization"></label>
         <label>Mode de paiement<select id="devis-paiement" class="devis-input"><option value="Espèces à la livraison">Espèces à la livraison</option><option value="Virement">Virement</option><option value="Chèque">Chèque</option></select></label>
       </div>
     </fieldset>

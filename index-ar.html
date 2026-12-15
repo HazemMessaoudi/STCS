@@ -109,7 +109,7 @@
       <a href="index-ar.html" class="active" aria-current="page" lang="ar">AR</a>
     </div>
     <button type="button" class="nav-cta" data-open-modal="modale-devis" aria-haspopup="dialog">
-      <span>اطلب فاتورة</span>
+      <span>اطلب تسعيرة</span>
       <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M19 12H5M11 19l-7-7 7-7"/></svg>
     </button>
   </div>
@@ -228,7 +228,7 @@
     <!-- Générée depuis products.js -->
     <div class="prices-board" id="priceBoard"></div>
     <p class="pb-note">أسعار تقديرية بكل الأداءات. للكميات الكبيرة، اطلب تسعيرتك عبر واتساب.</p>
-    <div class="pb-cta"><button type="button" class="btn btn--primary" data-open-modal="modale-devis" aria-haspopup="dialog">اطلب فاتورة</button></div>
+    <div class="pb-cta"><button type="button" class="btn btn--primary" data-open-modal="modale-devis" aria-haspopup="dialog">اطلب تسعيرة</button></div>
   </section>
 
   <!-- ENGAGEMENTS -->
@@ -241,7 +241,7 @@
       <article class="pledge">
         <svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
         <h3>منتوج مطابق</h3>
-        <p>اللي مكتوب في الفاتورة هو اللي يوصلك: نفس الشباك، نفس الارتفاع ونفس سمك السلك.</p>
+        <p>اللي مكتوب في التسعيرة هو اللي يوصلك: نفس الشباك، نفس الارتفاع ونفس سمك السلك.</p>
       </article>
       <article class="pledge">
         <svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h11v9H3zM14 9h4l3 3v3h-7"/><circle cx="7" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></svg>
@@ -310,7 +310,7 @@
   <button type="button" class="lightbox-btn lightbox-next" aria-label="الصورة التالية">&#10095;</button>
 </div>
 
-<!-- MODALE DEVIS / FACTURE PRO FORMA -->
+<!-- MODALE DEVIS -->
 <div id="modale-devis" class="modale" role="dialog" aria-modal="true" aria-labelledby="modale-devis-titre" aria-hidden="true">
   <div class="modale-contenu devis-doc" data-lenis-prevent>
     <button type="button" class="modale-fermer" aria-label="إغلاق">&times;</button>
@@ -326,8 +326,8 @@
         </div>
       </div>
       <div class="doc-meta">
-        <p class="doc-type">فاتورة أولية · Facture pro forma</p>
-        <h3 id="modale-devis-titre">طلب فاتورة</h3>
+        <p class="doc-type">تسعيرة · Devis</p>
+        <h3 id="modale-devis-titre">طلب تسعيرة</h3>
         <dl>
           <dt>رقم</dt><dd id="devis-numero" dir="ltr">—</dd>
           <dt>التاريخ</dt><dd id="devis-date" dir="ltr">—</dd>
@@ -346,7 +346,7 @@
         <label>المحيط (م)، الوزن (كغ) أو عدد القطع
           <input type="number" id="devis-longueur" class="devis-input" min="0" step="any" inputmode="decimal">
         </label>
-        <button type="button" id="devis-ajouter" class="btn btn--secondary">+ أضف إلى الفاتورة</button>
+        <button type="button" id="devis-ajouter" class="btn btn--secondary">+ أضف إلى التسعيرة</button>
       </div>
     </fieldset>
 
@@ -377,7 +377,7 @@
         <label>ولاية التوصيل *<select id="devis-gouvernorat" class="devis-input" required><option value="">اختر…</option></select></label>
         <label><span>الهاتف <small>(اختياري)</small></span><input type="tel" id="devis-tel" class="devis-input" placeholder="مثال: 20 123 456" autocomplete="tel" inputmode="tel" dir="ltr"></label>
         <label><span>عنوان التوصيل <small>(اختياري)</small></span><input type="text" id="devis-adresse" class="devis-input" placeholder="المدينة، النهج، علامة مميزة…" autocomplete="street-address"></label>
-        <label><span>الشركة / المعرف الجبائي <small>(إذا الفاتورة باسم شركة)</small></span><input type="text" id="devis-societe" class="devis-input" placeholder="مثال: شركة بن علي — 1234567/A" autocomplete="organization"></label>
+        <label><span>الشركة / المعرف الجبائي <small>(إذا باسم شركة)</small></span><input type="text" id="devis-societe" class="devis-input" placeholder="مثال: شركة بن علي — 1234567/A" autocomplete="organization"></label>
         <label>طريقة الدفع<select id="devis-paiement" class="devis-input"><option value="نقداً عند التسليم">نقداً عند التسليم</option><option value="تحويل بنكي">تحويل بنكي</option><option value="صك">صك</option></select></label>
       </div>
     </fieldset>

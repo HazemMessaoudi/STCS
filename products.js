@@ -61,8 +61,8 @@ const STCS_PRODUCTS = [
       ar: [["النوع", "بسيط الفتل، عين في شكل معيّن"], ["طول اللفة", "25 م"], ["الارتفاع", "1,5 م • 2,0 م"], ["قطر السلك", "2,0 مم • 2,2 مم"], ["العين", "65 مم (عادية) • 50 مم"], ["مساحة اللفة", "37,5 م² (علو 1,5 م) • 50 م² (علو 2,0 م)"], ["الطلاء", "مجلفن"], ["البيع", "باللفة"]]
     },
     howto: {
-      fr: "Nombre de rouleaux = périmètre ÷ 25 m, arrondi au rouleau supérieur. Exemple : 110 m → 4,4 → 5 rouleaux. Pour une clôture complète, prévoyez aussi le fil de tension 2,7 mm (3 rangs), 3 tendeurs tous les 30 m et environ 1 kg de fil d'attache 1,3 mm pour 100 m : la facture vous les propose automatiquement.",
-      ar: "عدد اللفات = المحيط ÷ 25 م، ونزيدو للفة اللي بعدها. مثال: 110 م ← 4,4 ← 5 لفات. لسياج كامل، حضّر زادة سلك الشد 2,7 مم (3 صفوف)، 3 شدّادات كل 30 م وتقريباً 1 كغ سلك ربط 1,3 مم لكل 100 م: الفاتورة تقترحهم عليك وحدها."
+      fr: "Nombre de rouleaux = périmètre ÷ 25 m, arrondi au rouleau supérieur. Exemple : 110 m → 4,4 → 5 rouleaux. Pour une clôture complète, prévoyez aussi le fil de tension 2,7 mm (3 rangs), 3 tendeurs tous les 30 m et environ 1 kg de fil d'attache 1,3 mm pour 100 m : le devis vous les propose automatiquement.",
+      ar: "عدد اللفات = المحيط ÷ 25 م، ونزيدو للفة اللي بعدها. مثال: 110 م ← 4,4 ← 5 لفات. لسياج كامل، حضّر زادة سلك الشد 2,7 مم (3 صفوف)، 3 شدّادات كل 30 م وتقريباً 1 كغ سلك ربط 1,3 مم لكل 100 م: التسعيرة تقترحهم عليك وحدها."
     },
     calc: {
       inputs: [{ key: "p", label: { fr: "Périmètre à clôturer (m)", ar: "المحيط المراد تسييجه (م)" }, def: 100 }],
@@ -375,7 +375,7 @@ const STCS_PRODUCTS = [
   }
 ];
 
-/* Kit proposé automatiquement dans la facture quand un grillage y est ajouté.
+/* Kit proposé automatiquement dans le devis quand un grillage y est ajouté.
    P = périmètre total des grillages (en mètres). Les articles déjà présents ne sont pas reproposés.
    - Fil de tension 2,7 mm : 3 rangs × P, à environ 20 m par kg
    - Tendeurs : 3 tous les 30 m (un par rang)

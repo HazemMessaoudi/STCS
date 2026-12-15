@@ -139,7 +139,7 @@
       <a href="grillage-simple-torsion-ar.html" hreflang="ar" lang="ar" aria-label="العربية">AR</a>
     </div>
     <button type="button" class="nav-cta" data-open-modal="modale-devis" aria-haspopup="dialog">
-      <span>Demander une facture</span>
+      <span>Demander un devis</span>
       <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
     </button>
   </div>
@@ -168,7 +168,7 @@
           <li>Fil galvanisé, résistant à la corrosion</li>
         </ul>
         <div class="product-page-actions">
-          <button type="button" class="btn btn--primary" data-open-modal="modale-devis" aria-haspopup="dialog">Demander une facture</button>
+          <button type="button" class="btn btn--primary" data-open-modal="modale-devis" aria-haspopup="dialog">Demander un devis</button>
           <a class="btn btn--whatsapp" href="https://wa.me/21628545844?text=Bonjour%20STCS%2C%20je%20suis%20int%C3%A9ress%C3%A9(e)%20par%20%3A%20Grillage%20Simple%20Torsion" target="_blank" rel="noopener noreferrer">Commander sur WhatsApp</a>
         </div>
       </div>
@@ -197,7 +197,7 @@
       </table>
       <div class="tech-howto">
         <h3>Comment calculer</h3>
-        <p>Nombre de rouleaux = périmètre ÷ 25 m, arrondi au rouleau supérieur. Exemple : 110 m → 4,4 → 5 rouleaux. Pour une clôture complète, prévoyez aussi le fil de tension 2,7 mm (3 rangs), 3 tendeurs tous les 30 m et environ 1 kg de fil d'attache 1,3 mm pour 100 m : la facture vous les propose automatiquement.</p>
+        <p>Nombre de rouleaux = périmètre ÷ 25 m, arrondi au rouleau supérieur. Exemple : 110 m → 4,4 → 5 rouleaux. Pour une clôture complète, prévoyez aussi le fil de tension 2,7 mm (3 rangs), 3 tendeurs tous les 30 m et environ 1 kg de fil d'attache 1,3 mm pour 100 m : le devis vous les propose automatiquement.</p>
         <h3>Calculez votre besoin</h3>
         <div class="calc" data-calc="simple"></div>
       </div>
@@ -242,7 +242,7 @@
   </footer>
 </main>
 
-<!-- MODALE DEVIS / FACTURE PRO FORMA -->
+<!-- MODALE DEVIS -->
 <div id="modale-devis" class="modale" role="dialog" aria-modal="true" aria-labelledby="modale-devis-titre" aria-hidden="true">
   <div class="modale-contenu devis-doc" data-lenis-prevent>
     <button type="button" class="modale-fermer" aria-label="Fermer">&times;</button>
@@ -258,8 +258,8 @@
         </div>
       </div>
       <div class="doc-meta">
-        <p class="doc-type">Devis · Facture pro forma</p>
-        <h3 id="modale-devis-titre">Demande de facture</h3>
+        <p class="doc-type">Devis</p>
+        <h3 id="modale-devis-titre">Demande de devis</h3>
         <dl>
           <dt>N°</dt><dd id="devis-numero" dir="ltr">—</dd>
           <dt>Date</dt><dd id="devis-date" dir="ltr">—</dd>
@@ -278,7 +278,7 @@
         <label>Périmètre (m), poids (kg) ou nombre de pièces
           <input type="number" id="devis-longueur" class="devis-input" min="0" step="any" inputmode="decimal">
         </label>
-        <button type="button" id="devis-ajouter" class="btn btn--secondary">+ Ajouter à la facture</button>
+        <button type="button" id="devis-ajouter" class="btn btn--secondary">+ Ajouter au devis</button>
       </div>
     </fieldset>
 
@@ -309,7 +309,7 @@
         <label>Gouvernorat de livraison *<select id="devis-gouvernorat" class="devis-input" required><option value="">Choisir…</option></select></label>
         <label><span>Téléphone <small>(facultatif)</small></span><input type="tel" id="devis-tel" class="devis-input" placeholder="Ex : 20 123 456" autocomplete="tel" inputmode="tel" dir="ltr"></label>
         <label><span>Adresse de livraison <small>(facultatif)</small></span><input type="text" id="devis-adresse" class="devis-input" placeholder="Ville, rue, repère…" autocomplete="street-address"></label>
-        <label><span>Société / Matricule fiscal <small>(si facture entreprise)</small></span><input type="text" id="devis-societe" class="devis-input" placeholder="Ex : Société Ben Ali — 1234567/A" autocomplete="organization"></label>
+        <label><span>Société / Matricule fiscal <small>(pour une entreprise)</small></span><input type="text" id="devis-societe" class="devis-input" placeholder="Ex : Société Ben Ali — 1234567/A" autocomplete="organization"></label>
         <label>Mode de paiement<select id="devis-paiement" class="devis-input"><option value="Espèces à la livraison">Espèces à la livraison</option><option value="Virement">Virement</option><option value="Chèque">Chèque</option></select></label>
       </div>
     </fieldset>
