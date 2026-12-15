@@ -341,7 +341,7 @@ const STCS_PRODUCTS = [
       ar: ["أغراف مجلفنة", "لبانسة الأغراف", "علبة فيها 1200 أغراف", "تثبيت سريع للشباك"]
     },
     cat: "accessoires",
-    images: ["agrafes-1", "agrafes-2", "agrafes-3"],
+    images: ["agrafes-1"],
     measure: "count",
     name: { fr: "Agrafes de clôture", ar: "أغراف السياج" },
     group: { fr: "Accessoires (Pose)", ar: "إكسسوارات (تركيب)" },
