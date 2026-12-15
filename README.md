@@ -9,7 +9,7 @@ Site statique (HTML/CSS/JS, sans build) de la Société Tunisienne de Clôture &
 | `script.js` | Catalogue, filtres, carrousels, galerie, calculateur de devis WhatsApp |
 | `styles.css` | Styles (FR + AR) |
 | `assets/vendor/lenis.min.js` | Défilement fluide (Lenis 1.1.13, licence MIT) |
-| `grillage-*.html`, `fil-*.html`, `tendeur-cloture*.html` | Fiches produits FR et AR (**générées**, ne pas modifier à la main) |
+| `grillage-*.html`, `fil-*.html`, `tendeur-cloture*.html`, `pince-agrafe*.html` | Fiches produits FR et AR (**générées**, ne pas modifier à la main) |
 | `tools/build-pages.js` | Génère les fiches produits et `sitemap.xml` |
 
 ## Modifier un prix ou un produit

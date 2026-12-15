@@ -99,7 +99,7 @@ const STCS_PRODUCTS = [
       ar: ["بكرات بطول 200 م", "سلك 1,3 / 1,5 / 1,6 / 1,8 مم", "مقاومة قصوى"]
     },
     cat: "accessoires",
-    images: ["fil-barbele-3", "fil-barbele-4", "fil-barbele-5", "fil-barbele-1", "fil-barbele-2"],
+    images: ["fil-barbele-3", "fil-barbele-4", "fil-barbele-1", "fil-barbele-2"],
     measure: "length",
     name: { fr: "Fil Barbelé", ar: "سلك شائك" },
     group: { fr: "Accessoires (Fils)", ar: "إكسسوارات (أسلاك)" },
@@ -118,15 +118,42 @@ const STCS_PRODUCTS = [
     ]
   },
   {
+    id: "concertina",
+    slug: "fil-concertina",
+    intro: {
+      fr: "Le fil concertina (fil à lames) est différent du fil barbelé : c'est un ruban d'acier galvanisé à lames coupantes, enroulé en spirale. Déployé en haut d'un mur ou d'une clôture, il forme une barrière très dissuasive. Vendu à la bobine : diamètre 45 cm, 7 m de long.",
+      ar: "سلك الكونسرتينا (السلك بالشفرات) يختلف عن السلك الشائك: هو شريط حديد مجلفن فيه شفرات حادة، ملفوف في شكل حلزوني. كي يتفرش فوق حيط ولا سياج يعمل حاجز يمنع التسلل. يتباع بالبكرة: قطر 45 صم وطول 7 م."
+    },
+    points: {
+      fr: ["Ruban d'acier galvanisé à lames", "Bobine de diamètre 45 cm", "Longueur déployée : 7 m", "Pour le haut des murs et des clôtures"],
+      ar: ["شريط حديد مجلفن بالشفرات", "بكرة بقطر 45 صم", "الطول بعد الفرش: 7 م", "لفوق الحيوط والسياجات"]
+    },
+    cat: "accessoires",
+    images: ["concertina-1", "concertina-2", "concertina-4", "concertina-5", "concertina-3"],
+    measure: "length",
+    name: { fr: "Fil Concertina", ar: "سلك كونسرتينا" },
+    group: { fr: "Accessoires (Fils)", ar: "إكسسوارات (أسلاك)" },
+    catLabel: { fr: "Catégorie : Accessoires", ar: "صنف : إكسسوارات" },
+    desc: {
+      fr: "Fil à lames galvanisé (concertina), différent du barbelé. Bobine de diamètre 45 cm, 7 m de long.",
+      ar: "سلك بالشفرات مجلفن (كونسرتينا)، مختلف على السلك الشائك. بكرة بقطر 45 صم وطول 7 م."
+    },
+    unit: { fr: "bobine", ar: "بكرة" },
+    cartUnit: { fr: "bobines", ar: "بكرة" },
+    variants: [
+      { id: "cc-1", cover: 7, price: 58, spec: { fr: "Bobine Ø 45 cm • 7 m", ar: "بكرة قطر 45 صم • 7 م" }, option: { fr: "Fil Concertina (Ø 45 cm / 7m)", ar: "سلك كونسرتينا (قطر 45 صم / 7م)" } }
+    ]
+  },
+  {
     id: "galvanise",
     slug: "fil-galvanise",
     intro: {
-      fr: "Le fil lisse galvanisé sert de fil de tension pour les clôtures en grillage et convient aux usages agricoles. Il est vendu au kilo, en deux épaisseurs.",
-      ar: "السلك الأملس المجلفن يُستعمل كسلك شد لأسوار الشباك ويناسب الاستعمالات الفلاحية. يُباع بالكيلوغرام وفي سماكتين."
+      fr: "Le fil lisse galvanisé sert de fil de tension pour les clôtures en grillage et convient aux usages agricoles. Il est vendu au kilo, en cinq épaisseurs (de 1,3 à 4,9 mm).",
+      ar: "السلك الأملس المجلفن يُستعمل كسلك شد لأسوار الشباك ويناسب الاستعمالات الفلاحية. يُباع بالكيلوغرام وفي خمس سماكات (من 1,3 لـ 4,9 مم)."
     },
     points: {
-      fr: ["Fil galvanisé", "Épaisseurs : 1,3 mm et 2,7 mm", "Vendu au kg"],
-      ar: ["سلك مجلفن", "السماكة: 1,3 مم و2,7 مم", "يُباع بالكيلوغرام"]
+      fr: ["Fil galvanisé", "Épaisseurs : 1,3 • 2,4 • 2,7 • 3,9 • 4,9 mm", "Vendu au kg"],
+      ar: ["سلك مجلفن", "السماكة: 1,3 • 2,4 • 2,7 • 3,9 • 4,9 مم", "يُباع بالكيلوغرام"]
     },
     cat: "accessoires",
     images: ["fil-galvanise-4", "fil-galvanise-5", "fil-galvanise-1", "fil-galvanise-2", "fil-galvanise-3"],
@@ -142,7 +169,10 @@ const STCS_PRODUCTS = [
     cartUnit: { fr: "kg", ar: "كغ" },
     variants: [
       { id: "fg-1", cover: 1, price: 6.4, spec: { fr: "Épaisseur : 1,3 mm", ar: "السماكة: 1,3 مم" }, option: { fr: "Fil Galvanisé (1,3mm)", ar: "سلك مجلفن (1,3مم)" } },
-      { id: "fg-2", cover: 1, price: 5.9, spec: { fr: "Épaisseur : 2,7 mm", ar: "السماكة: 2,7 مم" }, option: { fr: "Fil Galvanisé (2,7mm)", ar: "سلك مجلفن (2,7مم)" } }
+      { id: "fg-3", cover: 1, price: 6, spec: { fr: "Épaisseur : 2,4 mm", ar: "السماكة: 2,4 مم" }, option: { fr: "Fil Galvanisé (2,4mm)", ar: "سلك مجلفن (2,4مم)" } },
+      { id: "fg-2", cover: 1, price: 5.9, spec: { fr: "Épaisseur : 2,7 mm", ar: "السماكة: 2,7 مم" }, option: { fr: "Fil Galvanisé (2,7mm)", ar: "سلك مجلفن (2,7مم)" } },
+      { id: "fg-4", cover: 1, price: 5.7, spec: { fr: "Épaisseur : 3,9 mm", ar: "السماكة: 3,9 مم" }, option: { fr: "Fil Galvanisé (3,9mm)", ar: "سلك مجلفن (3,9مم)" } },
+      { id: "fg-5", cover: 1, price: 5.5, spec: { fr: "Épaisseur : 4,9 mm", ar: "السماكة: 4,9 مم" }, option: { fr: "Fil Galvanisé (4,9mm)", ar: "سلك مجلفن (4,9مم)" } }
     ]
   },
   {
@@ -170,6 +200,33 @@ const STCS_PRODUCTS = [
     cartUnit: { fr: "pièce(s)", ar: "قطعة" },
     variants: [
       { id: "td-1", cover: 1, price: 2.5, spec: { fr: "Tendeur • à l'unité", ar: "شدّاد • بالقطعة" }, option: { fr: "Tendeur de clôture (unité)", ar: "شدّاد السياج (قطعة)" } }
+    ]
+  },
+  {
+    id: "pince",
+    slug: "pince-agrafe",
+    intro: {
+      fr: "La pince agrafe sert à fixer rapidement le grillage sur le fil de tension avec des agrafes, au lieu de l'attacher à la main avec du fil. Un gain de temps important sur les grandes longueurs.",
+      ar: "بانسة الأغراف (Pince agrafe) تستعمل باش تثبّت الشباك على سلك الشد بالأغراف بسرعة، عوض ما تربطو باليد بالسلك. تربّحك برشا وقت في المسافات الكبيرة."
+    },
+    points: {
+      fr: ["Fixation du grillage sur le fil de tension", "Poignées antidérapantes", "Outil professionnel", "Vendue à l'unité"],
+      ar: ["تثبيت الشباك على سلك الشد", "مقابض ما تزلقش", "آلة مهنية", "تتباع بالقطعة"]
+    },
+    cat: "accessoires",
+    images: ["pince-agrafe-1"],
+    measure: "count",
+    name: { fr: "Pince Agrafe", ar: "بانسة الأغراف" },
+    group: { fr: "Accessoires (Pose)", ar: "إكسسوارات (تركيب)" },
+    catLabel: { fr: "Catégorie : Accessoires", ar: "صنف : إكسسوارات" },
+    desc: {
+      fr: "Pince pour agrafer le grillage sur le fil de tension : une pose plus rapide et plus propre. Vendue à l'unité.",
+      ar: "بانسة باش تثبّت الشباك على سلك الشد بالأغراف: تركيب أسرع وأنظف. تتباع بالقطعة."
+    },
+    unit: { fr: "pièce", ar: "قطعة" },
+    cartUnit: { fr: "pièce(s)", ar: "قطعة" },
+    variants: [
+      { id: "pa-1", cover: 1, price: 130, spec: { fr: "Pince agrafe • à l'unité", ar: "بانسة الأغراف • بالقطعة" }, option: { fr: "Pince Agrafe (unité)", ar: "بانسة الأغراف (قطعة)" } }
     ]
   }
 ];
