@@ -424,6 +424,40 @@ section { padding: clamp(80px, 10vw, 140px) var(--pad-x); position: relative; }
 .product-page-actions .btn { width: auto; padding: 15px 24px; font-size: 15px; }
 .product-detail .product-card { animation: none; }
 .product-detail .product-card:hover { transform: none; }
+/* ---------- Fiche technique + calculateur ---------- */
+.tech-sheet { padding-top: 60px; padding-bottom: 60px; background: var(--bg); }
+.tech-title { max-width: var(--max); margin: 0 auto 22px; font-family: var(--f-display); font-weight: 800; font-size: clamp(30px, 3.4vw, 48px); text-transform: uppercase; }
+.tech-grid { max-width: var(--max); margin: 0 auto; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(24px, 3vw, 48px); align-items: start; }
+.tech-table { width: 100%; border-collapse: collapse; background: var(--panel); border: 1px solid var(--line); }
+.tech-table th, .tech-table td { padding: 13px 16px; border-bottom: 1px solid var(--line); text-align: start; vertical-align: top; font-size: 15px; line-height: 1.45; }
+.tech-table tr:last-child th, .tech-table tr:last-child td { border-bottom: 0; }
+.tech-table th { width: 38%; background: var(--panel-2); font-family: var(--f-mono); font-size: 12.5px; font-weight: 600; letter-spacing: .02em; color: var(--ink-2); }
+.tech-howto { padding: 22px 24px; background: var(--green-soft); border-inline-start: 4px solid var(--green); }
+.tech-howto h3 { margin: 0 0 8px; font-family: var(--f-display); font-weight: 800; font-size: 22px; text-transform: uppercase; color: var(--green); }
+.tech-howto h3:not(:first-child) { margin-top: 22px; }
+.tech-howto p { margin: 0; font-size: 15.5px; line-height: 1.65; color: var(--ink-2); }
+.calc-inputs { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 14px; }
+.calc-field { flex: 1 1 160px; display: grid; gap: 6px; font-size: 13px; font-weight: 600; color: var(--ink-2); }
+.calc-field input { width: 100%; padding: 11px 12px; border: 1px solid var(--line-2); background: #fff; font: 600 17px var(--f-sans); color: var(--ink); }
+.calc-field input:focus { outline: 2px solid var(--green); outline-offset: 1px; }
+.calc-table { width: 100%; border-collapse: collapse; background: #fff; font-size: 14.5px; }
+.calc-table th { padding: 9px 10px; text-align: start; font-family: var(--f-mono); font-size: 11.5px; font-weight: 600; text-transform: uppercase; color: var(--mute); border-bottom: 1px solid var(--line); }
+.calc-table td { padding: 10px; border-bottom: 1px solid var(--line); vertical-align: middle; }
+.calc-table td small { display: block; margin-top: 2px; font-size: 12px; color: var(--mute); }
+.calc-q { white-space: nowrap; font-weight: 600; }
+.calc-t { white-space: nowrap; font-weight: 800; color: var(--green); }
+.calc-add { padding: 8px 10px; border: 0; background: var(--green); color: #fff; font: 700 13px var(--f-sans); white-space: nowrap; cursor: pointer; }
+.calc-add:hover { background: var(--green-2); }
+.calc-add:disabled { background: var(--line-2); cursor: default; }
+@media (max-width: 900px) { .tech-grid { grid-template-columns: 1fr; } }
+@media (max-width: 640px) {
+  .tech-table th, .tech-table td { padding: 11px 12px; font-size: 14px; }
+  .tech-howto { padding: 18px 16px; }
+  .calc-table { font-size: 13.5px; }
+  .calc-table td, .calc-table th { padding: 8px 6px; }
+}
+[dir="rtl"] .tech-table th, [dir="rtl"] .calc-table th { font-family: var(--f-sans); letter-spacing: 0; text-transform: none; }
+
 .related { padding-top: 60px; padding-bottom: 60px; background: var(--tint); }
 .related-title { max-width: var(--max); margin: 0 auto 20px; font-family: var(--f-display); font-weight: 800; font-size: clamp(30px, 3.4vw, 48px); text-transform: uppercase; }
 .related-list { max-width: var(--max); margin: 0 auto; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 12px; }

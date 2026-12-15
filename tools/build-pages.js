@@ -47,6 +47,9 @@ const LANGS = {
       whatsapp: "Commander sur WhatsApp",
       waText: (name) => `Bonjour STCS, je suis intéressé(e) par : ${name}`,
       others: "Nos autres produits",
+      tech: "Fiche technique",
+      howto: "Comment calculer",
+      calc: "Calculez votre besoin",
       noscript: "Activez JavaScript pour afficher les prix, ou contactez-nous au",
       generated: "Page générée par tools/build-pages.js à partir de products.js — ne pas modifier à la main."
     }
@@ -66,6 +69,9 @@ const LANGS = {
       whatsapp: "اطلب عبر واتساب",
       waText: (name) => `مرحباً STCS، أنا مهتم بـ: ${name}`,
       others: "منتجاتنا الأخرى",
+      tech: "البطاقة التقنية",
+      howto: "كيفاش تحسب",
+      calc: "احسب حاجتك",
       noscript: "يرجى تفعيل JavaScript لعرض الأسعار، أو اتصلوا بنا على",
       generated: "Page générée par tools/build-pages.js à partir de products.js — ne pas modifier à la main."
     }
@@ -116,6 +122,33 @@ function jsonLd(p, lang) {
     ]
   };
   return `<script type="application/ld+json">\n${JSON.stringify(data, null, 2)}\n</script>`;
+}
+
+// Fiche technique + règle de calcul + calculateur (rempli par script.js)
+function techSheet(p, lang) {
+  if (!p.tech) return "";
+  const t = LANGS[lang].t;
+  const rows = p.tech[lang]
+    .map(([k, v]) => `        <tr><th scope="row">${esc(k)}</th><td>${esc(v)}</td></tr>`)
+    .join("\n");
+  const howto = p.howto
+    ? `
+      <div class="tech-howto">
+        <h3>${esc(t.howto)}</h3>
+        <p>${esc(p.howto[lang])}</p>
+${p.calc ? `        <h3>${esc(t.calc)}</h3>\n        <div class="calc" data-calc="${p.id}"></div>` : ""}
+      </div>`
+    : "";
+  return `  <!-- FICHE TECHNIQUE -->
+  <section class="tech-sheet" id="fiche-technique">
+    <h2 class="tech-title">${esc(t.tech)}</h2>
+    <div class="tech-grid">
+      <table class="tech-table">
+${rows}
+      </table>${howto}
+    </div>
+  </section>
+`;
 }
 
 function buildPage(p, lang, template) {
@@ -193,6 +226,7 @@ ${p.points[lang].map((pt) => `          <li>${esc(pt)}</li>`).join("\n")}
     </noscript>
   </section>
 
+${techSheet(p, lang)}
   <!-- AUTRES PRODUITS -->
   <section class="related">
     <h2 class="related-title">${esc(t.others)}</h2>

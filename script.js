@@ -37,6 +37,13 @@ const I18N = {
     waPaiement: "Paiement",
     kitFor: (p) => `(pour ${p} m)`,
     kitAdded: "Ajouté",
+    calcModel: "Modèle",
+    calcQty: "Quantité",
+    calcTotal: "Total",
+    calcAdd: "+ Facture",
+    calcAddLabel: (n) => `Ajouter ${n} à la facture`,
+    calcPerM: (x) => `${x} DT/m`,
+    calcPerKg: (x) => `≈ ${x} m/kg`,
     addToQuote: "+ Devis",
     addToQuoteLabel: (name) => `Ajouter ${name} au devis`,
     seeProduct: "Voir la fiche produit",
@@ -71,6 +78,13 @@ const I18N = {
     waPaiement: "طريقة الدفع",
     kitFor: (p) => `(لـ ${p} م)`,
     kitAdded: "تمت الإضافة",
+    calcModel: "النوع",
+    calcQty: "الكمية",
+    calcTotal: "المجموع",
+    calcAdd: "+ فاتورة",
+    calcAddLabel: (n) => `زيد ${n} للفاتورة`,
+    calcPerM: (x) => `${x} د.ت/م`,
+    calcPerKg: (x) => `≈ ${x} م/كغ`,
     addToQuote: "+ تسعيرة",
     addToQuoteLabel: (name) => `إضافة ${name} إلى التسعيرة`,
     seeProduct: "عرض صفحة المنتج",
@@ -308,6 +322,66 @@ function ajouterArticleDevis() {
   ajouterAuPanier(variant.id, valeur, quantite);
   input.value = "";
   afficherPanier();
+}
+
+// -----------------------------------------------------
+// CALCULATEUR DES FICHES TECHNIQUES (pages produit)
+// -----------------------------------------------------
+function renderCalc(box, p) {
+  const t = I18N[LANG];
+  const vals = {};
+  const form = document.createElement("div");
+  form.className = "calc-inputs";
+  p.calc.inputs.forEach((inp) => {
+    vals[inp.key] = inp.def;
+    const lab = document.createElement("label");
+    lab.className = "calc-field";
+    const span = document.createElement("span");
+    span.textContent = inp.label[LANG];
+    const input = document.createElement("input");
+    input.type = "number";
+    input.inputMode = "decimal";
+    input.min = "0";
+    input.step = inp.step || "any";
+    input.value = inp.def;
+    input.addEventListener("input", () => { vals[inp.key] = Math.max(0, parseFloat(input.value) || 0); draw(); });
+    lab.append(span, input);
+    form.appendChild(lab);
+  });
+
+  const table = document.createElement("table");
+  table.className = "calc-table";
+  box.append(form, table);
+
+  function draw() {
+    const unit = " " + (p.measure === "weight" ? t.kg : p.cartUnit[LANG]);
+    const rows = p.variants.map((v) => {
+      const q = p.calc.qty(v, vals);
+      const total = Math.round(q * v.price * 100) / 100;
+      let extra = "";
+      if (p.measure === "length" && v.cover > 1) extra = t.calcPerM((v.price / v.cover).toFixed(2));
+      if (v.dia && typeof STCS_FIL_MPK === "function") extra = t.calcPerKg(STCS_FIL_MPK(v.dia).toFixed(1));
+      return `<tr>
+        <td><strong>${v.spec[LANG]}</strong>${extra ? `<small>${extra}</small>` : ""}</td>
+        <td class="calc-q">${q > 0 ? q + unit : "—"}</td>
+        <td class="calc-t">${q > 0 ? formatTotal(total) : "—"}</td>
+        <td><button type="button" class="calc-add" data-id="${v.id}" data-q="${q}" ${q > 0 ? "" : "disabled"} aria-label="${t.calcAddLabel(v.option[LANG])}">${t.calcAdd}</button></td>
+      </tr>`;
+    }).join("");
+    table.innerHTML = `<thead><tr><th>${t.calcModel}</th><th>${t.calcQty}</th><th>${t.calcTotal}</th><th></th></tr></thead><tbody>${rows}</tbody>`;
+  }
+  draw();
+
+  table.addEventListener("click", (e) => {
+    const btn = e.target.closest(".calc-add");
+    if (!btn) return;
+    const q = parseFloat(btn.dataset.q);
+    if (!(q > 0)) return;
+    ajouterAuPanier(btn.dataset.id, p.calc.valeur(vals, q), q);
+    afficherPanier();
+    const modale = document.getElementById("modale-devis");
+    if (modale) openDialog(modale, "is-open");
+  });
 }
 
 function ajouterAuPanier(id, valeur, quantite) {
@@ -553,6 +627,11 @@ document.addEventListener("DOMContentLoaded", () => {
     const p = STCS_PRODUCTS.find((x) => x.id === productDetail.dataset.product);
     if (p) productDetail.appendChild(renderProductCard(p, { linkToPage: false }));
   }
+
+  document.querySelectorAll("[data-calc]").forEach((box) => {
+    const p = typeof STCS_PRODUCTS !== "undefined" && STCS_PRODUCTS.find((x) => x.id === box.dataset.calc);
+    if (p && p.calc) renderCalc(box, p);
+  });
 
   const catBtns = document.querySelectorAll(".filter-btn");
   const subCatBtns = document.querySelectorAll(".sub-filter-btn");

@@ -22,17 +22,26 @@
    (les prix, eux, sont toujours lus en direct depuis ce fichier)
 */
 
+/* Poids théorique d'un fil d'acier rond (densité 7,85) :
+   grammes par mètre et mètres par kg selon le diamètre (mm). */
+const STCS_FIL_GPM = (d) => Math.PI * (d / 2) * (d / 2) * 7.85;
+const STCS_FIL_MPK = (d) => 1000 / STCS_FIL_GPM(d);
+
+/* Champs des fiches techniques (en plus des champs décrits plus haut) :
+   tech  : lignes [libellé, valeur] du tableau « Fiche technique »
+   howto : la règle de calcul expliquée au client
+   calc  : le calculateur de la fiche (champs à saisir + quantité par modèle) */
 const STCS_PRODUCTS = [
   {
     id: "simple",
     slug: "grillage-simple-torsion",
     intro: {
-      fr: "Le grillage simple torsion est la solution la plus économique pour clôturer un terrain, un jardin ou une exploitation agricole. Vendu en rouleaux de 25 m, il se déroule rapidement et s'adapte aux terrains irréguliers. Disponible aussi en maille 50 mm.",
-      ar: "الشباك البسيط الفتل هو الحل الأكثر اقتصادية لتسييج قطعة أرض أو حديقة أو مستغلة فلاحية. يُباع في لفات بطول 25 م، سهل الفرش ويتأقلم مع الأراضي غير المستوية. متوفر أيضاً بعين 50 مم."
+      fr: "Le grillage simple torsion est la solution la plus économique pour clôturer un terrain, un jardin ou une exploitation agricole. Vendu en rouleaux de 25 m, il se déroule rapidement et s'adapte aux terrains irréguliers. Maille standard de 65 mm, ou maille 50 mm plus serrée.",
+      ar: "الشباك البسيط الفتل هو الحل الأكثر اقتصادية لتسييج قطعة أرض أو حديقة أو مستغلة فلاحية. يُباع في لفات بطول 25 م، سهل الفرش ويتأقلم مع الأراضي غير المستوية. العين العادية 65 مم، ولا عين 50 مم أصغر."
     },
     points: {
-      fr: ["Rouleaux de 25 m", "Hauteurs : 1,5 m et 2,0 m", "Fil de 2,0 mm ou 2,2 mm", "Version maille 50 mm en 2,0 m de haut", "Résistant à la corrosion"],
-      ar: ["لفات بطول 25 م", "الارتفاع: 1,5 م و2,0 م", "سلك 2,0 مم أو 2,2 مم", "نوع بعين 50 مم بارتفاع 2,0 م", "مقاوم للصدأ"]
+      fr: ["Rouleaux de 25 m", "Hauteurs : 1,5 m et 2,0 m", "Fil de 2,0 mm ou 2,2 mm", "Maille 65 mm, ou maille 50 mm en 2,0 m de haut", "Fil galvanisé, résistant à la corrosion"],
+      ar: ["لفات بطول 25 م", "الارتفاع: 1,5 م و2,0 م", "سلك 2,0 مم أو 2,2 مم", "عين 65 مم، ولا عين 50 مم بارتفاع 2,0 م", "سلك مجلفن، مقاوم للصدأ"]
     },
     cat: "grillages",
     subcat: "simple",
@@ -42,11 +51,24 @@ const STCS_PRODUCTS = [
     group: { fr: "Grillage Simple Torsion", ar: "شباك بسيط الفتل" },
     catLabel: { fr: "Catégorie : Simple Torsion", ar: "صنف : بسيط الفتل (Simple Torsion)" },
     desc: {
-      fr: "Grillage souple et économique, idéal pour délimiter vos terrains. Rouleaux de 25 m, fil 2,0 ou 2,2 mm, maille standard ou 50 mm.",
-      ar: "شباك مرن واقتصادي لتحديد أراضيكم. لفات 25 م، سلك 2,0 أو 2,2 مم، عين عادية أو 50 مم."
+      fr: "Grillage souple et économique, idéal pour délimiter vos terrains. Rouleaux de 25 m, fil 2,0 ou 2,2 mm, maille 65 mm ou 50 mm.",
+      ar: "شباك مرن واقتصادي لتحديد أراضيكم. لفات 25 م، سلك 2,0 أو 2,2 مم، عين 65 مم أو 50 مم."
     },
     unit: { fr: "RLX", ar: "لفة" },
     cartUnit: { fr: "rouleaux", ar: "لفة" },
+    tech: {
+      fr: [["Type", "Simple torsion, maille en losange"], ["Longueur du rouleau", "25 m"], ["Hauteurs", "1,5 m • 2,0 m"], ["Diamètre du fil", "2,0 mm • 2,2 mm"], ["Maille", "65 mm (standard) • 50 mm"], ["Surface d'un rouleau", "37,5 m² (H 1,5 m) • 50 m² (H 2,0 m)"], ["Finition", "Galvanisé"], ["Vente", "Au rouleau"]],
+      ar: [["النوع", "بسيط الفتل، عين في شكل معيّن"], ["طول اللفة", "25 م"], ["الارتفاع", "1,5 م • 2,0 م"], ["قطر السلك", "2,0 مم • 2,2 مم"], ["العين", "65 مم (عادية) • 50 مم"], ["مساحة اللفة", "37,5 م² (علو 1,5 م) • 50 م² (علو 2,0 م)"], ["الطلاء", "مجلفن"], ["البيع", "باللفة"]]
+    },
+    howto: {
+      fr: "Nombre de rouleaux = périmètre ÷ 25 m, arrondi au rouleau supérieur. Exemple : 110 m → 4,4 → 5 rouleaux. Pour une clôture complète, prévoyez aussi le fil de tension 2,7 mm (3 rangs), 3 tendeurs tous les 30 m et environ 1 kg de fil d'attache 1,3 mm pour 100 m : la facture vous les propose automatiquement.",
+      ar: "عدد اللفات = المحيط ÷ 25 م، ونزيدو للفة اللي بعدها. مثال: 110 م ← 4,4 ← 5 لفات. لسياج كامل، حضّر زادة سلك الشد 2,7 مم (3 صفوف)، 3 شدّادات كل 30 م وتقريباً 1 كغ سلك ربط 1,3 مم لكل 100 م: الفاتورة تقترحهم عليك وحدها."
+    },
+    calc: {
+      inputs: [{ key: "p", label: { fr: "Périmètre à clôturer (m)", ar: "المحيط المراد تسييجه (م)" }, def: 100 }],
+      qty: (v, x) => Math.ceil(x.p / v.cover),
+      valeur: (x) => x.p
+    },
     variants: [
       { id: "st-1", cover: 25, price: 210, spec: { fr: "H: 1,5m • L: 25m • 2,0 mm", ar: "ارتفاع: 1,5م • طول: 25م • 2,0 مم" }, option: { fr: "Simple Torsion (H:1,5m / 2,0mm)", ar: "بسيط الفتل (1,5م / 2,0مم)" } },
       { id: "st-2", cover: 25, price: 260, spec: { fr: "H: 1,5m • L: 25m • 2,2 mm", ar: "ارتفاع: 1,5م • طول: 25م • 2,2 مم" }, option: { fr: "Simple Torsion (H:1,5m / 2,2mm)", ar: "بسيط الفتل (1,5م / 2,2مم)" } },
@@ -60,12 +82,12 @@ const STCS_PRODUCTS = [
     id: "double",
     slug: "grillage-double-torsion",
     intro: {
-      fr: "Le grillage double torsion grande maille (G.M) offre un maillage hexagonal renforcé, conçu pour un usage intensif : clôtures agricoles, protection des terrains et murs de soutènement. Disponible en rouleaux de 50 m et de 20 m.",
-      ar: "الشباك المزدوج الفتل بعيون كبيرة (G.M) يوفر نسيجاً سداسياً معززاً مصمماً للاستخدام المكثف: الأسوار الفلاحية، حماية الأراضي ودعم الجدران. متوفر في لفات بطول 50 م و20 م."
+      fr: "Le grillage double torsion grande maille (G.M) offre un maillage hexagonal solide qui ne se démaille pas, même s'il est coupé : idéal pour les clôtures agricoles, les jardins et la protection des terrains. Disponible en rouleaux de 50 m et de 20 m.",
+      ar: "الشباك المزدوج الفتل بعيون كبيرة (G.M) عندو نسيج سداسي متين ما يتفكّش حتى كي يتقص: مناسب للسياجات الفلاحية، الجنينات وحماية الأراضي. متوفر في لفات بطول 50 م و20 م."
     },
     points: {
-      fr: ["Grande maille (G.M)", "Rouleaux de 50 m ou de 20 m", "Hauteurs : 1,5 m et 2,0 m", "Fil de 2,0 mm ou 2,2 mm", "Maillage ultra-robuste"],
-      ar: ["عيون كبيرة (G.M)", "لفات بطول 50 م أو 20 م", "الارتفاع: 1,5 م و2,0 م", "سلك 2,0 مم أو 2,2 مم", "نسيج فائق المتانة"]
+      fr: ["Grande maille (G.M)", "Rouleaux de 50 m ou de 20 m", "Hauteurs : 1,5 m et 2,0 m", "Fil de 2,0 mm ou 2,2 mm", "Maille hexagonale qui ne se démaille pas"],
+      ar: ["عيون كبيرة (G.M)", "لفات بطول 50 م أو 20 م", "الارتفاع: 1,5 م و2,0 م", "سلك 2,0 مم أو 2,2 مم", "عين سداسية ما تتفكّش"]
     },
     cat: "grillages",
     subcat: "double",
@@ -75,11 +97,24 @@ const STCS_PRODUCTS = [
     group: { fr: "Grillage Double Torsion", ar: "شباك مزدوج الفتل" },
     catLabel: { fr: "Catégorie : Double Torsion", ar: "صنف : مزدوج الفتل (Double Torsion)" },
     desc: {
-      fr: "Maillage hexagonal grande maille, ultra-robuste, pour un usage intensif et une protection durable de vos terrains.",
-      ar: "شباك سداسي بعيون كبيرة، فائق المتانة، للاستخدام المكثف وحماية دائمة لأراضيكم."
+      fr: "Maillage hexagonal grande maille qui ne se démaille pas. Rouleaux de 20 m ou 50 m, fil 2,0 ou 2,2 mm.",
+      ar: "شباك سداسي بعيون كبيرة ما يتفكّش. لفات 20 م ولا 50 م، سلك 2,0 ولا 2,2 مم."
     },
     unit: { fr: "RLX", ar: "لفة" },
     cartUnit: { fr: "rouleaux", ar: "لفة" },
+    tech: {
+      fr: [["Type", "Double torsion, maille hexagonale grande maille (G.M)"], ["Rouleaux", "20 m (H 1,5 m et 2,0 m) • 50 m (H 2,0 m)"], ["Diamètre du fil", "2,0 mm • 2,2 mm"], ["Surface d'un rouleau", "30 m² (20 m × 1,5 m) • 40 m² (20 m × 2,0 m) • 100 m² (50 m × 2,0 m)"], ["Finition", "Galvanisé"], ["Vente", "Au rouleau"]],
+      ar: [["النوع", "مزدوج الفتل، عين سداسية كبيرة (G.M)"], ["اللفات", "20 م (علو 1,5 م و2,0 م) • 50 م (علو 2,0 م)"], ["قطر السلك", "2,0 مم • 2,2 مم"], ["مساحة اللفة", "30 م² (20 م × 1,5 م) • 40 م² (20 م × 2,0 م) • 100 م² (50 م × 2,0 م)"], ["الطلاء", "مجلفن"], ["البيع", "باللفة"]]
+    },
+    howto: {
+      fr: "Nombre de rouleaux = périmètre ÷ longueur du rouleau (20 m ou 50 m), arrondi au supérieur. Astuce : en 2,0 m de haut, le rouleau de 50 m revient moins cher au mètre ; pour les grandes longueurs, prenez des 50 m et complétez avec des 20 m. Exemple : 120 m = 2 rouleaux de 50 m + 1 rouleau de 20 m.",
+      ar: "عدد اللفات = المحيط ÷ طول اللفة (20 م ولا 50 م)، ونزيدو للفة اللي بعدها. نصيحة: بعلو 2,0 م، لفة 50 م أرخص في المتر؛ للمسافات الكبيرة خوذ لفات 50 م وكمّل بلفات 20 م. مثال: 120 م = 2 لفات 50 م + لفة 20 م."
+    },
+    calc: {
+      inputs: [{ key: "p", label: { fr: "Périmètre à clôturer (m)", ar: "المحيط المراد تسييجه (م)" }, def: 100 }],
+      qty: (v, x) => Math.ceil(x.p / v.cover),
+      valeur: (x) => x.p
+    },
     variants: [
       { id: "dt-1", cover: 50, price: 330, spec: { fr: "G.M • H: 2,0m • L: 50m • 2,0 mm", ar: "G.M • ارتفاع: 2,0م • طول: 50م • 2,0 مم" }, option: { fr: "Double Torsion G.M (H:2,0m / 50m / 2,0mm)", ar: "مزدوج الفتل G.M (2,0م / 50م / 2,0مم)" } },
       { id: "dt-2", cover: 20, price: 135, spec: { fr: "G.M • H: 2,0m • L: 20m • 2,0 mm", ar: "G.M • ارتفاع: 2,0م • طول: 20م • 2,0 مم" }, option: { fr: "Double Torsion G.M (H:2,0m / 20m / 2,0mm)", ar: "مزدوج الفتل G.M (2,0م / 20م / 2,0مم)" } },
@@ -95,8 +130,8 @@ const STCS_PRODUCTS = [
       ar: "السلك الشائك يعزز حماية السياج الموجود: يُركّب أعلى الشباك أو الجدار لردع التسلل. يُباع في بكرات بطول 200 م وبأربع سماكات."
     },
     points: {
-      fr: ["Bobines de 200 m", "Fil de 1,3 / 1,5 / 1,6 / 1,8 mm", "Résistance maximale"],
-      ar: ["بكرات بطول 200 م", "سلك 1,3 / 1,5 / 1,6 / 1,8 مم", "مقاومة قصوى"]
+      fr: ["Bobines de 200 m", "Fil de 1,3 / 1,5 / 1,6 / 1,8 mm", "Galvanisé, pour l'extérieur", "À ne pas confondre avec le fil concertina (à lames)"],
+      ar: ["بكرات بطول 200 م", "سلك 1,3 / 1,5 / 1,6 / 1,8 مم", "مجلفن، للاستعمال الخارجي", "مختلف على سلك الكونسرتينا (بالشفرات)"]
     },
     cat: "accessoires",
     images: ["fil-barbele-3", "fil-barbele-4", "fil-barbele-1", "fil-barbele-2"],
@@ -105,11 +140,27 @@ const STCS_PRODUCTS = [
     group: { fr: "Accessoires (Fils)", ar: "إكسسوارات (أسلاك)" },
     catLabel: { fr: "Catégorie : Accessoires", ar: "صنف : إكسسوارات" },
     desc: {
-      fr: "Fil barbelé offrant une résistance maximale. Vendu à la bobine de 200 m pour sécuriser vos périmètres.",
-      ar: "سلك شائك يضمن حماية قصوى لمحيطك. يُباع بالبكرة (200 م)."
+      fr: "Fil barbelé galvanisé à picots, différent du concertina. Vendu à la bobine de 200 m pour sécuriser vos périmètres.",
+      ar: "سلك شائك مجلفن بالشوك، مختلف على الكونسرتينا. يُباع بالبكرة (200 م)."
     },
     unit: { fr: "bobine", ar: "بكرة" },
     cartUnit: { fr: "bobines", ar: "بكرة" },
+    tech: {
+      fr: [["Type", "Fil barbelé : 2 brins torsadés avec picots"], ["Longueur de la bobine", "200 m"], ["Diamètre du fil", "1,3 • 1,5 • 1,6 • 1,8 mm"], ["Finition", "Galvanisé"], ["Pose", "En rangs, en haut d'un grillage ou d'un mur"], ["Vente", "À la bobine"]],
+      ar: [["النوع", "سلك شائك: زوز خيوط مفتولين بالشوك"], ["طول البكرة", "200 م"], ["قطر السلك", "1,3 • 1,5 • 1,6 • 1,8 مم"], ["الطلاء", "مجلفن"], ["التركيب", "صفوف فوق الشباك ولا الحيط"], ["البيع", "بالبكرة"]]
+    },
+    howto: {
+      fr: "Bobines = longueur à protéger × nombre de rangs ÷ 200 m, arrondi au supérieur. Exemple : 150 m sur 2 rangs = 300 m de fil → 2 bobines.",
+      ar: "عدد البكرات = الطول المراد حمايتو × عدد الصفوف ÷ 200 م، ونزيدو للبكرة اللي بعدها. مثال: 150 م على صفّين = 300 م سلك ← 2 بكرات."
+    },
+    calc: {
+      inputs: [
+        { key: "l", label: { fr: "Longueur à protéger (m)", ar: "الطول المراد حمايتو (م)" }, def: 100 },
+        { key: "r", label: { fr: "Nombre de rangs", ar: "عدد الصفوف" }, def: 2, step: 1 }
+      ],
+      qty: (v, x) => Math.ceil((x.l * x.r) / v.cover),
+      valeur: (x) => x.l * x.r
+    },
     variants: [
       { id: "fb-1", cover: 200, price: 55, spec: { fr: "Bobine 200m • 1,3 mm", ar: "بكرة 200م • 1,3 مم" }, option: { fr: "Fil Barbelé (200m / 1,3mm)", ar: "سلك شائك (200م / 1,3مم)" } },
       { id: "fb-2", cover: 200, price: 60, spec: { fr: "Bobine 200m • 1,5 mm", ar: "بكرة 200م • 1,5 مم" }, option: { fr: "Fil Barbelé (200m / 1,5mm)", ar: "سلك شائك (200م / 1,5مم)" } },
@@ -140,6 +191,19 @@ const STCS_PRODUCTS = [
     },
     unit: { fr: "bobine", ar: "بكرة" },
     cartUnit: { fr: "bobines", ar: "بكرة" },
+    tech: {
+      fr: [["Type", "Fil à lames (concertina) : ruban d'acier à lames coupantes"], ["Diamètre de la bobine", "45 cm"], ["Longueur déployée", "7 m par bobine"], ["Finition", "Galvanisé"], ["Pose", "En haut d'un mur ou d'une clôture"], ["Vente", "À la bobine"]],
+      ar: [["النوع", "سلك بالشفرات (كونسرتينا): شريط حديد بشفرات حادة"], ["قطر البكرة", "45 صم"], ["الطول بعد الفرش", "7 م للبكرة"], ["الطلاء", "مجلفن"], ["التركيب", "فوق الحيط ولا السياج"], ["البيع", "بالبكرة"]]
+    },
+    howto: {
+      fr: "Bobines = longueur à protéger ÷ 7 m, arrondi au supérieur. Exemple : 50 m → 7,1 → 8 bobines.",
+      ar: "عدد البكرات = الطول المراد حمايتو ÷ 7 م، ونزيدو للبكرة اللي بعدها. مثال: 50 م ← 7,1 ← 8 بكرات."
+    },
+    calc: {
+      inputs: [{ key: "l", label: { fr: "Longueur à protéger (m)", ar: "الطول المراد حمايتو (م)" }, def: 50 }],
+      qty: (v, x) => Math.ceil(x.l / v.cover),
+      valeur: (x) => x.l
+    },
     variants: [
       { id: "cc-1", cover: 7, price: 58, spec: { fr: "Bobine Ø 45 cm • 7 m", ar: "بكرة قطر 45 صم • 7 م" }, option: { fr: "Fil Concertina (Ø 45 cm / 7m)", ar: "سلك كونسرتينا (قطر 45 صم / 7م)" } }
     ]
@@ -152,8 +216,8 @@ const STCS_PRODUCTS = [
       ar: "السلك الأملس المجلفن يُستعمل كسلك شد لأسوار الشباك ويناسب الاستعمالات الفلاحية. يُباع بالكيلوغرام وفي خمس سماكات (من 1,3 لـ 4,9 مم)."
     },
     points: {
-      fr: ["Fil galvanisé", "Épaisseurs : 1,3 • 2,4 • 2,7 • 3,9 • 4,9 mm", "Vendu au kg"],
-      ar: ["سلك مجلفن", "السماكة: 1,3 • 2,4 • 2,7 • 3,9 • 4,9 مم", "يُباع بالكيلوغرام"]
+      fr: ["Fil galvanisé", "Épaisseurs : 1,3 • 2,4 • 2,7 • 3,9 • 4,9 mm", "1,3 mm pour l'attache, 2,7 mm pour la tension", "Vendu au kg"],
+      ar: ["سلك مجلفن", "السماكة: 1,3 • 2,4 • 2,7 • 3,9 • 4,9 مم", "1,3 مم للربط، 2,7 مم للشد", "يُباع بالكيلوغرام"]
     },
     cat: "accessoires",
     images: ["fil-galvanise-4", "fil-galvanise-5", "fil-galvanise-1", "fil-galvanise-2", "fil-galvanise-3"],
@@ -167,12 +231,28 @@ const STCS_PRODUCTS = [
     },
     unit: { fr: "kg", ar: "كغ" },
     cartUnit: { fr: "kg", ar: "كغ" },
+    tech: {
+      fr: [["Type", "Fil lisse galvanisé"], ["Vente", "Au kg"], ["Ø 1,3 mm", "≈ 10,4 g/m • ≈ 96 m/kg — fil d'attache"], ["Ø 2,4 mm", "≈ 35,5 g/m • ≈ 28 m/kg"], ["Ø 2,7 mm", "≈ 45 g/m • ≈ 22 m/kg — fil de tension"], ["Ø 3,9 mm", "≈ 94 g/m • ≈ 10,7 m/kg"], ["Ø 4,9 mm", "≈ 148 g/m • ≈ 6,8 m/kg"], ["Remarque", "Valeurs théoriques (acier 7,85) : le poids réel peut varier de 2 à 3 %"]],
+      ar: [["النوع", "سلك أملس مجلفن"], ["البيع", "بالكيلو"], ["قطر 1,3 مم", "≈ 10,4 غ/م • ≈ 96 م/كغ — سلك الربط"], ["قطر 2,4 مم", "≈ 35,5 غ/م • ≈ 28 م/كغ"], ["قطر 2,7 مم", "≈ 45 غ/م • ≈ 22 م/كغ — سلك الشد"], ["قطر 3,9 مم", "≈ 94 غ/م • ≈ 10,7 م/كغ"], ["قطر 4,9 مم", "≈ 148 غ/م • ≈ 6,8 م/كغ"], ["ملاحظة", "أرقام نظرية (حديد 7,85): الوزن الحقيقي ينجم يتبدّل بـ 2 لـ 3 %"]]
+    },
+    howto: {
+      fr: "Poids (kg) = longueur totale de fil (m) ÷ mètres par kg. Pour des tiges : longueur totale = nombre de tiges × longueur d'une tige, puis ajoutez 3 à 5 % de déchet. Exemple : 1000 tiges de 2 m en 3,9 mm = 2000 m ÷ 10,7 ≈ 188 kg, soit environ 195 kg avec le déchet.",
+      ar: "الوزن (كغ) = الطول الجملي للسلك (م) ÷ عدد المترات في الكيلو. للقضبان: الطول الجملي = عدد القضبان × طول القضيب، وزيد 3 لـ 5 % للضياع. مثال: 1000 قضيب بـ 2 م في 3,9 مم = 2000 م ÷ 10,7 ≈ 188 كغ، يعني تقريباً 195 كغ مع الضياع."
+    },
+    calc: {
+      inputs: [
+        { key: "l", label: { fr: "Longueur totale de fil (m)", ar: "الطول الجملي للسلك (م)" }, def: 300 },
+        { key: "d", label: { fr: "Déchet (%)", ar: "الضياع (%)" }, def: 0, step: 1 }
+      ],
+      qty: (v, x) => Math.ceil(((x.l * (1 + x.d / 100)) / STCS_FIL_MPK(v.dia)) * 10) / 10,
+      valeur: (x, q) => q
+    },
     variants: [
-      { id: "fg-1", cover: 1, price: 6.4, spec: { fr: "Épaisseur : 1,3 mm", ar: "السماكة: 1,3 مم" }, option: { fr: "Fil Galvanisé (1,3mm)", ar: "سلك مجلفن (1,3مم)" } },
-      { id: "fg-3", cover: 1, price: 6, spec: { fr: "Épaisseur : 2,4 mm", ar: "السماكة: 2,4 مم" }, option: { fr: "Fil Galvanisé (2,4mm)", ar: "سلك مجلفن (2,4مم)" } },
-      { id: "fg-2", cover: 1, price: 5.9, spec: { fr: "Épaisseur : 2,7 mm", ar: "السماكة: 2,7 مم" }, option: { fr: "Fil Galvanisé (2,7mm)", ar: "سلك مجلفن (2,7مم)" } },
-      { id: "fg-4", cover: 1, price: 5.7, spec: { fr: "Épaisseur : 3,9 mm", ar: "السماكة: 3,9 مم" }, option: { fr: "Fil Galvanisé (3,9mm)", ar: "سلك مجلفن (3,9مم)" } },
-      { id: "fg-5", cover: 1, price: 5.5, spec: { fr: "Épaisseur : 4,9 mm", ar: "السماكة: 4,9 مم" }, option: { fr: "Fil Galvanisé (4,9mm)", ar: "سلك مجلفن (4,9مم)" } }
+      { id: "fg-1", dia: 1.3, cover: 1, price: 6.4, spec: { fr: "Épaisseur : 1,3 mm", ar: "السماكة: 1,3 مم" }, option: { fr: "Fil Galvanisé (1,3mm)", ar: "سلك مجلفن (1,3مم)" } },
+      { id: "fg-3", dia: 2.4, cover: 1, price: 6, spec: { fr: "Épaisseur : 2,4 mm", ar: "السماكة: 2,4 مم" }, option: { fr: "Fil Galvanisé (2,4mm)", ar: "سلك مجلفن (2,4مم)" } },
+      { id: "fg-2", dia: 2.7, cover: 1, price: 5.9, spec: { fr: "Épaisseur : 2,7 mm", ar: "السماكة: 2,7 مم" }, option: { fr: "Fil Galvanisé (2,7mm)", ar: "سلك مجلفن (2,7مم)" } },
+      { id: "fg-4", dia: 3.9, cover: 1, price: 5.7, spec: { fr: "Épaisseur : 3,9 mm", ar: "السماكة: 3,9 مم" }, option: { fr: "Fil Galvanisé (3,9mm)", ar: "سلك مجلفن (3,9مم)" } },
+      { id: "fg-5", dia: 4.9, cover: 1, price: 5.5, spec: { fr: "Épaisseur : 4,9 mm", ar: "السماكة: 4,9 مم" }, option: { fr: "Fil Galvanisé (4,9mm)", ar: "سلك مجلفن (4,9مم)" } }
     ]
   },
   {
@@ -183,8 +263,8 @@ const STCS_PRODUCTS = [
       ar: "الشدّاد يسمح بشدّ سلك التوتر في سياج الشباك وإعادة شدّه حتى يبقى السياج مستقيماً ومتيناً مع الوقت. يُباع بالقطعة."
     },
     points: {
-      fr: ["Accessoire de pose", "Pour fil de tension galvanisé", "Vendu à l'unité"],
-      ar: ["إكسسوار تركيب", "لسلك الشد المجلفن", "يُباع بالقطعة"]
+      fr: ["Accessoire de pose", "Pour fil de tension galvanisé", "3 tendeurs tous les 30 m (un par rang)", "Vendu à l'unité"],
+      ar: ["إكسسوار تركيب", "لسلك الشد المجلفن", "3 شدّادات كل 30 م (واحد لكل صف)", "يُباع بالقطعة"]
     },
     cat: "accessoires",
     images: ["tendeur-1"],
@@ -198,6 +278,22 @@ const STCS_PRODUCTS = [
     },
     unit: { fr: "pièce", ar: "قطعة" },
     cartUnit: { fr: "pièce(s)", ar: "قطعة" },
+    tech: {
+      fr: [["Usage", "Tendre et retendre le fil de tension"], ["Fil conseillé", "Fil galvanisé 2,7 mm"], ["Quantité conseillée", "1 tendeur par rang, tous les 30 m environ"], ["Vente", "À l'unité"]],
+      ar: [["الاستعمال", "شدّ سلك الشد وإعادة شدّو"], ["السلك المناسب", "سلك مجلفن 2,7 مم"], ["الكمية المنصوح بها", "شدّاد لكل صف، تقريباً كل 30 م"], ["البيع", "بالقطعة"]]
+    },
+    howto: {
+      fr: "Tendeurs = nombre de rangs × (périmètre ÷ 30 m, arrondi au supérieur). Exemple : 100 m sur 3 rangs → 4 × 3 = 12 tendeurs.",
+      ar: "عدد الشدّادات = عدد الصفوف × (المحيط ÷ 30 م، ونزيدو للي بعدو). مثال: 100 م على 3 صفوف ← 4 × 3 = 12 شدّاد."
+    },
+    calc: {
+      inputs: [
+        { key: "p", label: { fr: "Périmètre (m)", ar: "المحيط (م)" }, def: 100 },
+        { key: "r", label: { fr: "Rangs de fil de tension", ar: "صفوف سلك الشد" }, def: 3, step: 1 }
+      ],
+      qty: (v, x) => x.r * Math.ceil(x.p / 30),
+      valeur: (x, q) => q
+    },
     variants: [
       { id: "td-1", cover: 1, price: 2.5, spec: { fr: "Tendeur • à l'unité", ar: "شدّاد • بالقطعة" }, option: { fr: "Tendeur de clôture (unité)", ar: "شدّاد السياج (قطعة)" } }
     ]
@@ -206,27 +302,32 @@ const STCS_PRODUCTS = [
     id: "pince",
     slug: "pince-agrafe",
     intro: {
-      fr: "La pince agrafe sert à fixer rapidement le grillage sur le fil de tension avec des agrafes, au lieu de l'attacher à la main avec du fil. Un gain de temps important sur les grandes longueurs.",
-      ar: "بانسة الأغراف (Pince agrafe) تستعمل باش تثبّت الشباك على سلك الشد بالأغراف بسرعة، عوض ما تربطو باليد بالسلك. تربّحك برشا وقت في المسافات الكبيرة."
+      fr: "La pince agrafe sert à fixer rapidement le grillage sur le fil de tension avec des agrafes, au lieu de l'attacher à la main avec du fil. Un gain de temps important sur les grandes longueurs. Les agrafes sont vendues en boîte de 1200.",
+      ar: "بانسة الأغراف (Pince agrafe) تستعمل باش تثبّت الشباك على سلك الشد بالأغراف بسرعة، عوض ما تربطو باليد بالسلك. تربّحك برشا وقت في المسافات الكبيرة. الأغراف تتباع في علبة فيها 1200."
     },
     points: {
-      fr: ["Fixation du grillage sur le fil de tension", "Poignées antidérapantes", "Outil professionnel", "Vendue à l'unité"],
-      ar: ["تثبيت الشباك على سلك الشد", "مقابض ما تزلقش", "آلة مهنية", "تتباع بالقطعة"]
+      fr: ["Fixation du grillage sur le fil de tension", "Poignées antidérapantes", "Outil professionnel", "Agrafes en boîte de 1200"],
+      ar: ["تثبيت الشباك على سلك الشد", "مقابض ما تزلقش", "آلة مهنية", "الأغراف في علبة بـ 1200"]
     },
     cat: "accessoires",
     images: ["pince-agrafe-1"],
     measure: "count",
-    name: { fr: "Pince Agrafe", ar: "بانسة الأغراف" },
+    name: { fr: "Pince Agrafe et agrafes", ar: "بانسة الأغراف والأغراف" },
     group: { fr: "Accessoires (Pose)", ar: "إكسسوارات (تركيب)" },
     catLabel: { fr: "Catégorie : Accessoires", ar: "صنف : إكسسوارات" },
     desc: {
-      fr: "Pince pour agrafer le grillage sur le fil de tension : une pose plus rapide et plus propre. Vendue à l'unité.",
-      ar: "بانسة باش تثبّت الشباك على سلك الشد بالأغراف: تركيب أسرع وأنظف. تتباع بالقطعة."
+      fr: "Pince pour agrafer le grillage sur le fil de tension : une pose plus rapide et plus propre. Agrafes en boîte de 1200.",
+      ar: "بانسة باش تثبّت الشباك على سلك الشد بالأغراف: تركيب أسرع وأنظف. الأغراف في علبة بـ 1200."
     },
-    unit: { fr: "pièce", ar: "قطعة" },
-    cartUnit: { fr: "pièce(s)", ar: "قطعة" },
+    unit: { fr: "unité", ar: "وحدة" },
+    cartUnit: { fr: "unité(s)", ar: "وحدة" },
+    tech: {
+      fr: [["Usage", "Fixer le grillage sur le fil de tension avec des agrafes"], ["Agrafes", "Boîte de 1200 agrafes"], ["Vente", "Pince à l'unité • agrafes à la boîte"]],
+      ar: [["الاستعمال", "تثبيت الشباك على سلك الشد بالأغراف"], ["الأغراف", "علبة فيها 1200 أغراف"], ["البيع", "البانسة بالقطعة • الأغراف بالعلبة"]]
+    },
     variants: [
-      { id: "pa-1", cover: 1, price: 130, spec: { fr: "Pince agrafe • à l'unité", ar: "بانسة الأغراف • بالقطعة" }, option: { fr: "Pince Agrafe (unité)", ar: "بانسة الأغراف (قطعة)" } }
+      { id: "pa-1", cover: 1, price: 130, spec: { fr: "Pince agrafe • à l'unité", ar: "بانسة الأغراف • بالقطعة" }, option: { fr: "Pince Agrafe (unité)", ar: "بانسة الأغراف (قطعة)" } },
+      { id: "pa-2", cover: 1, price: 25, spec: { fr: "Boîte de 1200 agrafes", ar: "علبة 1200 أغراف" }, option: { fr: "Agrafes (boîte de 1200)", ar: "أغراف (علبة 1200)" } }
     ]
   }
 ];
