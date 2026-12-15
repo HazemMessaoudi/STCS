@@ -112,4 +112,18 @@
     <xhtml:link rel="alternate" hreflang="ar" href="https://www.stcs.tn/pince-agrafe-ar.html" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.stcs.tn/pince-agrafe.html" />
   </url>
+  <url>
+    <loc>https://www.stcs.tn/agrafes-cloture.html</loc>
+    <lastmod>2026-12-15</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.stcs.tn/agrafes-cloture.html" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.stcs.tn/agrafes-cloture-ar.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.stcs.tn/agrafes-cloture.html" />
+  </url>
+  <url>
+    <loc>https://www.stcs.tn/agrafes-cloture-ar.html</loc>
+    <lastmod>2026-12-15</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.stcs.tn/agrafes-cloture.html" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.stcs.tn/agrafes-cloture-ar.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.stcs.tn/agrafes-cloture.html" />
+  </url>
 </urlset>

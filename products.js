@@ -312,7 +312,7 @@ const STCS_PRODUCTS = [
     cat: "accessoires",
     images: ["pince-agrafe-1"],
     measure: "count",
-    name: { fr: "Pince Agrafe et agrafes", ar: "بانسة الأغراف والأغراف" },
+    name: { fr: "Pince Agrafe", ar: "بانسة الأغراف" },
     group: { fr: "Accessoires (Pose)", ar: "إكسسوارات (تركيب)" },
     catLabel: { fr: "Catégorie : Accessoires", ar: "صنف : إكسسوارات" },
     desc: {
@@ -326,8 +326,51 @@ const STCS_PRODUCTS = [
       ar: [["الاستعمال", "تثبيت الشباك على سلك الشد بالأغراف"], ["الأغراف", "علبة فيها 1200 أغراف"], ["البيع", "البانسة بالقطعة • الأغراف بالعلبة"]]
     },
     variants: [
-      { id: "pa-1", cover: 1, price: 130, spec: { fr: "Pince agrafe • à l'unité", ar: "بانسة الأغراف • بالقطعة" }, option: { fr: "Pince Agrafe (unité)", ar: "بانسة الأغراف (قطعة)" } },
-      { id: "pa-2", cover: 1, price: 25, spec: { fr: "Boîte de 1200 agrafes", ar: "علبة 1200 أغراف" }, option: { fr: "Agrafes (boîte de 1200)", ar: "أغراف (علبة 1200)" } }
+      { id: "pa-1", cover: 1, price: 130, spec: { fr: "Pince agrafe • à l'unité", ar: "بانسة الأغراف • بالقطعة" }, option: { fr: "Pince Agrafe (unité)", ar: "بانسة الأغراف (قطعة)" } }
+    ]
+  },
+  {
+    id: "agrafes",
+    slug: "agrafes-cloture",
+    intro: {
+      fr: "Agrafes galvanisées pour pince agrafe : elles fixent le grillage sur le fil de tension en un geste, sans fil d'attache. Vendues en boîte de 1200 agrafes.",
+      ar: "أغراف مجلفنة لبانسة الأغراف: تثبّت الشباك على سلك الشد في حركة وحدة، من غير سلك ربط. تتباع في علبة فيها 1200 أغراف."
+    },
+    points: {
+      fr: ["Agrafes galvanisées", "Pour pince agrafe", "Boîte de 1200 agrafes", "Fixation rapide du grillage"],
+      ar: ["أغراف مجلفنة", "لبانسة الأغراف", "علبة فيها 1200 أغراف", "تثبيت سريع للشباك"]
+    },
+    cat: "accessoires",
+    images: ["agrafes-1", "agrafes-2", "agrafes-3"],
+    measure: "count",
+    name: { fr: "Agrafes de clôture", ar: "أغراف السياج" },
+    group: { fr: "Accessoires (Pose)", ar: "إكسسوارات (تركيب)" },
+    catLabel: { fr: "Catégorie : Accessoires", ar: "صنف : إكسسوارات" },
+    desc: {
+      fr: "Agrafes galvanisées pour pince agrafe, en boîte de 1200 : fixation rapide du grillage sur le fil de tension.",
+      ar: "أغراف مجلفنة لبانسة الأغراف، في علبة بـ 1200: تثبيت سريع للشباك على سلك الشد."
+    },
+    unit: { fr: "boîte", ar: "علبة" },
+    cartUnit: { fr: "boîte(s)", ar: "علبة" },
+    tech: {
+      fr: [["Type", "Agrafes pour pince agrafe"], ["Finition", "Galvanisé"], ["Conditionnement", "Boîte de 1200 agrafes"], ["Usage", "Fixer le grillage sur le fil de tension"], ["Vente", "À la boîte"]],
+      ar: [["النوع", "أغراف لبانسة الأغراف"], ["الطلاء", "مجلفن"], ["التعليب", "علبة فيها 1200 أغراف"], ["الاستعمال", "تثبيت الشباك على سلك الشد"], ["البيع", "بالعلبة"]]
+    },
+    howto: {
+      fr: "Boîtes = nombre d'agrafes nécessaires ÷ 1200, arrondi à la boîte supérieure. Le nombre d'agrafes dépend de l'espacement choisi entre deux agrafes sur chaque rang de fil de tension : agrafes ≈ périmètre × rangs ÷ espacement (m). Exemple : 100 m, 3 rangs, une agrafe tous les 30 cm → 100 × 3 ÷ 0,3 = 1000 agrafes → 1 boîte.",
+      ar: "عدد العلب = عدد الأغراف اللازمة ÷ 1200، ونزيدو للعلبة اللي بعدها. عدد الأغراف يتبع المسافة اللي تختارها بين غرافة وغرافة على كل صف من سلك الشد: الأغراف ≈ المحيط × الصفوف ÷ المسافة (م). مثال: 100 م، 3 صفوف، غرافة كل 30 صم ← 100 × 3 ÷ 0,3 = 1000 غرافة ← علبة وحدة."
+    },
+    calc: {
+      inputs: [
+        { key: "p", label: { fr: "Périmètre (m)", ar: "المحيط (م)" }, def: 100 },
+        { key: "r", label: { fr: "Rangs de fil de tension", ar: "صفوف سلك الشد" }, def: 3, step: 1 },
+        { key: "e", label: { fr: "Espacement (cm)", ar: "المسافة (صم)" }, def: 30, step: 1 }
+      ],
+      qty: (v, x) => (x.e > 0 ? Math.ceil((x.p * x.r) / (x.e / 100) / 1200) : 0),
+      valeur: (x, q) => q
+    },
+    variants: [
+      { id: "ag-1", cover: 1, price: 25, spec: { fr: "Boîte de 1200 agrafes", ar: "علبة فيها 1200 أغراف" }, option: { fr: "Agrafes (boîte de 1200)", ar: "أغراف (علبة 1200)" } }
     ]
   }
 ];
