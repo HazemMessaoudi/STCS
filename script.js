@@ -37,6 +37,13 @@ const I18N = {
     waPaiement: "Paiement",
     kitFor: (p) => `(pour ${p} m)`,
     kitAdded: "Ajouté",
+    imgDownload: "Télécharger l'image",
+    imgShare: "Partager l'image",
+    imgTitle: "DEVIS",
+    imgValidity: "Validité : 15 jours",
+    imgClient: "Client",
+    imgCompany: "Société Tunisienne de Clôture & Sécurité",
+    imgPerimeter: "pour",
     calcModel: "Modèle",
     calcQty: "Quantité",
     calcTotal: "Total",
@@ -78,6 +85,13 @@ const I18N = {
     waPaiement: "طريقة الدفع",
     kitFor: (p) => `(لـ ${p} م)`,
     kitAdded: "تمت الإضافة",
+    imgDownload: "تحميل الصورة",
+    imgShare: "مشاركة الصورة",
+    imgTitle: "تسعيرة",
+    imgValidity: "الصلوحية: 15 يوم",
+    imgClient: "الحريف",
+    imgCompany: "الشركة التونسية للتسييج والأمان",
+    imgPerimeter: "لـ",
     calcModel: "النوع",
     calcQty: "الكمية",
     calcTotal: "المجموع",
@@ -154,14 +168,15 @@ function closeDialog() {
 
 document.addEventListener("keydown", (e) => {
   if (!activeDialog) return;
+  const popKit = typeof kitPopOuverte === "function" && kitPopOuverte() ? document.getElementById("kit-pop") : null;
   if (e.key === "Escape") {
     e.preventDefault();
-    closeDialog();
+    if (popKit) fermerKitPop(); else closeDialog();
     return;
   }
   if (e.key === "Tab") {
     // Garde le focus à l'intérieur de la fenêtre ouverte
-    const items = [...activeDialog.el.querySelectorAll(FOCUSABLE)].filter((n) => n.offsetParent !== null);
+    const items = [...(popKit || activeDialog.el).querySelectorAll(FOCUSABLE)].filter((n) => n.offsetParent !== null);
     if (!items.length) return;
     const first = items[0];
     const last = items[items.length - 1];
@@ -322,6 +337,7 @@ function ajouterArticleDevis() {
   ajouterAuPanier(variant.id, valeur, quantite);
   input.value = "";
   afficherPanier();
+  if (product.cat === "grillages") proposerKit();
 }
 
 // -----------------------------------------------------
@@ -381,6 +397,7 @@ function renderCalc(box, p) {
     afficherPanier();
     const modale = document.getElementById("modale-devis");
     if (modale) openDialog(modale, "is-open");
+    if (p.cat === "grillages") proposerKit();
   });
 }
 
@@ -442,6 +459,44 @@ function ajouterKit() {
     ajouterAuPanier(c.dataset.kit, q, q);
   });
   if (coches.length) afficherPanier();
+  fermerKitPop();
+}
+
+// Fenêtre « Complétez votre clôture » : s'ouvre quand un grillage est ajouté.
+// Refusée, la proposition reste à sa place habituelle, sous le tableau.
+let kitPerimVu = 0;
+let kitPlace = null;
+
+function kitPopOuverte() {
+  const pop = document.getElementById("kit-pop");
+  return !!pop && !pop.hidden;
+}
+
+function proposerKit() {
+  const pop = document.getElementById("kit-pop");
+  const box = document.getElementById("devis-kit");
+  if (!pop || !box) return;
+  const P = perimetreGrillage();
+  if (P <= kitPerimVu) return;
+  kitPerimVu = P;
+  afficherKit();
+  if (box.hidden) return;
+  if (!kitPlace) kitPlace = { parent: box.parentNode, next: box.nextSibling };
+  pop.querySelector(".kit-pop-box").appendChild(box);
+  pop.hidden = false;
+  const btn = document.getElementById("devis-kit-ajouter");
+  if (btn) btn.focus({ preventScroll: true });
+}
+
+function fermerKitPop() {
+  const pop = document.getElementById("kit-pop");
+  const box = document.getElementById("devis-kit");
+  if (!pop || pop.hidden) return;
+  if (kitPlace) kitPlace.parent.insertBefore(box, kitPlace.next);
+  pop.hidden = true;
+  afficherKit();
+  const zone = document.getElementById("zone-panier");
+  if (zone) zone.scrollIntoView({ block: "nearest" });
 }
 
 function afficherPanier() {
@@ -539,6 +594,173 @@ function finaliserDemandeDevis() {
 
   const waUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
   window.open(waUrl, "_blank", "noopener");
+}
+
+// -----------------------------------------------------
+// IMAGE DU DEVIS (PNG dessiné sur un canvas, sans bibliothèque)
+// -----------------------------------------------------
+const MOBILE_TACTILE = window.matchMedia("(pointer: coarse)").matches;
+
+function peutPartagerImage() {
+  try {
+    return MOBILE_TACTILE && !!navigator.canShare &&
+      navigator.canShare({ files: [new File(["x"], "t.png", { type: "image/png" })] });
+  } catch (e) { return false; }
+}
+
+function chargerImage(src) {
+  return new Promise((ok) => {
+    const img = new Image();
+    img.onload = () => ok(img);
+    img.onerror = () => ok(null);
+    img.src = src;
+  });
+}
+
+async function dessinerDevis() {
+  const AR = LANG === "ar";
+  const F = AR
+    ? { title: '800 64px "Alexandria"', h: '700 30px "Alexandria"', b: '400 24px "Alexandria"', bb: '700 24px "Alexandria"', s: '400 20px "Alexandria"', m: '500 22px "Alexandria"', total: '800 44px "Alexandria"' }
+    : { title: '900 78px "Big Shoulders Display"', h: '800 34px "Big Shoulders Display"', b: '500 24px "Barlow"', bb: '700 24px "Barlow"', s: '400 20px "Barlow"', m: '500 21px "IBM Plex Mono"', total: '800 52px "Big Shoulders Display"' };
+  try { await Promise.all(Object.values(F).map((f) => document.fonts.load(f, AR ? "تسعيرة 123" : "DEVIS 123"))); } catch (e) {}
+  const logo = await chargerImage("assets/brand/logo.jpg");
+
+  const W = 1080, M = 60;
+  const c = document.createElement("canvas");
+  c.width = W; c.height = 2600 + panierDevis.length * 120;
+  const ctx = c.getContext("2d");
+  const VERT = "#1d6440", ENCRE = "#142019", GRIS = "#6a746e", LIGNE = "#dde2dc", TEINTE = "#e2f0e7";
+  const X = (x) => (AR ? W - x : x);
+  // align : "start" ou "end" (logique) ; ltr : texte latin (montants, numéros)
+  const txt = (t, x, y, font, color, align = "start", ltr = false) => {
+    ctx.font = font; ctx.fillStyle = color;
+    ctx.direction = ltr ? "ltr" : (AR ? "rtl" : "ltr");
+    const startIsLeft = !AR;
+    ctx.textAlign = (align === "start") === startIsLeft ? "left" : "right";
+    ctx.fillText(t, X(x), y);
+  };
+  const wrap = (t, maxW, font) => {
+    ctx.font = font;
+    const mots = String(t).split(" "); const lignes = []; let l = "";
+    mots.forEach((m) => { const essai = l ? l + " " + m : m; if (ctx.measureText(essai).width > maxW && l) { lignes.push(l); l = m; } else l = essai; });
+    if (l) lignes.push(l);
+    return lignes;
+  };
+
+  ctx.fillStyle = "#fff"; ctx.fillRect(0, 0, W, c.height);
+  ctx.fillStyle = VERT; ctx.fillRect(0, 0, W, 14);
+
+  // En-tête société
+  let y = 60;
+  if (logo) ctx.drawImage(logo, AR ? W - M - 120 : M, y, 120, 120);
+  txt("STCS", M + 140, y + 40, AR ? '800 40px "Alexandria"' : '900 46px "Big Shoulders Display"', ENCRE);
+  txt(T.imgCompany, M + 140, y + 76, F.s, GRIS);
+  txt("+216 28 545 844 · www.stcs.tn", M + 140, y + 108, F.s, GRIS, "start", true);
+
+  // Titre et références
+  const { num, date } = infosDevis();
+  y = 290;
+  txt(T.imgTitle, M, y, F.title, ENCRE);
+  txt(`N° ${num}`, W - M, y - 36, F.m, ENCRE, "end", true);
+  txt(date, W - M, y - 4, F.m, ENCRE, "end", true);
+  txt(T.imgValidity, W - M, y + 28, F.s, GRIS, "end");
+  y += 56;
+  ctx.fillStyle = ENCRE; ctx.fillRect(M, y, W - 2 * M, 4);
+
+  // Client
+  y += 50;
+  const infos = [
+    [T.waClient, champ("devis-nom")], [T.waSociete, champ("devis-societe")], [T.waTel, champ("devis-tel")],
+    [T.waRegion, champ("devis-gouvernorat")], [T.waAddr, champ("devis-adresse")], [T.waPaiement, champ("devis-paiement")]
+  ].filter(([, v]) => v);
+  if (infos.length) {
+    infos.forEach(([k, v]) => {
+      txt(k, M, y, F.s, GRIS);
+      txt(v, M + 260, y, F.bb, ENCRE, "start", /^[\d\s+()-]+$/.test(v));
+      y += 38;
+    });
+    y += 16;
+  }
+
+  // Tableau
+  const ths = [...document.querySelectorAll(".doc-table thead th")].slice(0, 4).map((th) => th.textContent.trim());
+  const colQ = W - M - 470, colPU = W - M - 250, colT = W - M;
+  ctx.fillStyle = TEINTE; ctx.fillRect(M, y, W - 2 * M, 56);
+  const thFont = AR ? '700 20px "Alexandria"' : '700 19px "Barlow"';
+  txt(ths[0] || "", M + 18, y + 36, thFont, VERT);
+  txt(ths[1] || "", colQ, y + 36, thFont, VERT, "end");
+  txt(ths[2] || "", colPU, y + 36, thFont, VERT, "end");
+  txt(ths[3] || "", colT - 18, y + 36, thFont, VERT, "end");
+  y += 56;
+  ctx.fillStyle = VERT; ctx.fillRect(M, y, W - 2 * M, 3);
+  y += 3;
+
+  let total = 0;
+  panierDevis.forEach((a) => {
+    const l = lignePanier(a);
+    const { variant } = findVariant(a.id);
+    total += a.prixTotal;
+    // Nom sur une ligne si possible (police réduite), sinon sur deux lignes
+    const maxNom = colQ - M - 18 - 150;
+    let taille = 24, fontNom = F.bb;
+    ctx.font = fontNom;
+    while (ctx.measureText(l.nom).width > maxNom && taille > 18) { taille--; fontNom = F.bb.replace(/\d+px/, taille + "px"); ctx.font = fontNom; }
+    const lignes = wrap(l.nom, maxNom, fontNom);
+    let yy = y + 40;
+    lignes.forEach((ln) => { txt(ln, M + 18, yy, fontNom, ENCRE); yy += 32; });
+    txt(`${l.label} : ${a.valeur}${l.symbol}`, M + 18, yy - 4, F.s, GRIS);
+    txt(`${a.quantite} ${l.unite}`, colQ, y + 40, F.b, ENCRE, "end");
+    txt(formatTotal(variant.price), colPU, y + 40, F.b, ENCRE, "end", true);
+    txt(formatTotal(a.prixTotal), colT - 18, y + 40, F.bb, ENCRE, "end", true);
+    y = yy + 18;
+    ctx.fillStyle = LIGNE; ctx.fillRect(M, y, W - 2 * M, 2);
+  });
+
+  // Total
+  y += 30;
+  ctx.fillStyle = VERT; ctx.fillRect(M, y, W - 2 * M, 104);
+  txt(T.waTotal.replace(/\*/g, ""), M + 34, y + 64, AR ? '700 30px "Alexandria"' : '700 28px "Barlow"', "#fff");
+  txt(formatTotal(total), W - M - 34, y + 70, F.total, "#fff", "end", true);
+  y += 104 + 44;
+
+  // Note
+  const note = (document.querySelector(".panier-note") || {}).textContent || "";
+  wrap(note.trim(), W - 2 * M, F.s).forEach((ln) => { txt(ln, M, y, F.s, GRIS); y += 30; });
+  y += 30;
+  ctx.fillStyle = LIGNE; ctx.fillRect(M, y, W - 2 * M, 2);
+  y += 44;
+  ctx.direction = "ltr"; ctx.textAlign = "center"; ctx.font = F.s; ctx.fillStyle = GRIS;
+  ctx.fillText("STCS · www.stcs.tn · WhatsApp +216 28 545 844", W / 2, y);
+  y += 40;
+
+  // Recadrage à la hauteur utile
+  const out = document.createElement("canvas");
+  out.width = W; out.height = y;
+  out.getContext("2d").drawImage(c, 0, 0);
+  return new Promise((ok) => out.toBlob(ok, "image/png"));
+}
+
+async function imageDevis() {
+  if (panierDevis.length === 0) { alert(T.needItem); return; }
+  const btn = document.getElementById("devis-image");
+  if (btn) btn.disabled = true;
+  try {
+    const blob = await dessinerDevis();
+    if (!blob) return;
+    const nom = `${infosDevis().num}.png`;
+    const file = new File([blob], nom, { type: "image/png" });
+    if (peutPartagerImage() && navigator.canShare({ files: [file] })) {
+      try { await navigator.share({ files: [file], title: `STCS — ${T.imgTitle} ${infosDevis().num}` }); return; }
+      catch (e) { if (e && e.name === "AbortError") return; }
+    }
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url; a.download = nom;
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 4000);
+  } finally {
+    if (btn) btn.disabled = false;
+  }
 }
 
 // -----------------------------------------------------
@@ -885,6 +1107,19 @@ document.addEventListener("DOMContentLoaded", () => {
     if (confirme) confirme.addEventListener("change", majBoutonEnvoi);
     const kitBtn = document.getElementById("devis-kit-ajouter");
     if (kitBtn) kitBtn.addEventListener("click", ajouterKit);
+    const kitNon = document.getElementById("devis-kit-refuser");
+    if (kitNon) kitNon.addEventListener("click", fermerKitPop);
+    const kitPop = document.getElementById("kit-pop");
+    if (kitPop) kitPop.addEventListener("click", (e) => { if (e.target === kitPop) fermerKitPop(); });
+    const imgBtn = document.getElementById("devis-image");
+    if (imgBtn) {
+      if (peutPartagerImage()) {
+        imgBtn.querySelector(".devis-image-label").textContent = T.imgShare;
+        imgBtn.classList.add("is-share");
+      }
+      imgBtn.setAttribute("aria-label", imgBtn.textContent.trim());
+      imgBtn.addEventListener("click", imageDevis);
+    }
     const imprimer = document.getElementById("devis-imprimer");
     if (imprimer) imprimer.addEventListener("click", () => window.print());
     const { num, date } = infosDevis();
@@ -896,6 +1131,7 @@ document.addEventListener("DOMContentLoaded", () => {
       const btn = e.target.closest(".panier-supprimer");
       if (!btn) return;
       panierDevis.splice(Number(btn.dataset.index), 1);
+      kitPerimVu = Math.min(kitPerimVu, perimetreGrillage());
       afficherPanier();
       document.getElementById("devis-longueur").focus();
     });
