@@ -216,8 +216,8 @@ const STCS_PRODUCTS = [
       ar: "السلك الأملس المجلفن يُستعمل كسلك شد لأسوار الشباك ويناسب الاستعمالات الفلاحية. يُباع بالكيلوغرام وفي خمس سماكات (من 1,3 لـ 4,9 مم)."
     },
     points: {
-      fr: ["Fil galvanisé", "Épaisseurs : 1,3 • 2,4 • 2,7 • 3,9 • 4,9 mm", "1,3 mm pour l'attache, 2,7 mm pour la tension", "Vendu au kg"],
-      ar: ["سلك مجلفن", "السماكة: 1,3 • 2,4 • 2,7 • 3,9 • 4,9 مم", "1,3 مم للربط، 2,7 مم للشد", "يُباع بالكيلوغرام"]
+      fr: ["Fil galvanisé", "Épaisseurs : 1,3 • 2,4 • 2,7 • 3,9 • 4,9 mm", "1,3 mm pour l'attache, 2,7 mm pour la tension", "Métrage au kg : 2,4 mm ≈ 28 m • 3,9 mm ≈ 10,7 m • 4,9 mm ≈ 6,8 m", "Vendu au kg"],
+      ar: ["سلك مجلفن", "السماكة: 1,3 • 2,4 • 2,7 • 3,9 • 4,9 مم", "1,3 مم للربط، 2,7 مم للشد", "الطول في الكيلو: 2,4 مم ≈ 28 م • 3,9 مم ≈ 10,7 م • 4,9 مم ≈ 6,8 م", "يُباع بالكيلوغرام"]
     },
     cat: "accessoires",
     images: ["fil-galvanise-4", "fil-galvanise-5", "fil-galvanise-1", "fil-galvanise-2", "fil-galvanise-3"],
