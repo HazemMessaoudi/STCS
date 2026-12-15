@@ -147,8 +147,6 @@ section { padding: clamp(80px, 10vw, 140px) var(--pad-x); position: relative; }
 .clock { font-family: var(--f-mono); font-size: 12px; letter-spacing: .14em; color: var(--ink-2); background: rgba(255,255,255,.7); padding: 4px 8px; }
 
 .hero-main { max-width: var(--max); width: 100%; margin: 0 auto; }
-.hero-logo-band { width: clamp(120px, 12vw, 168px); margin: 0 0 clamp(18px, 3vw, 30px); background: #fff; padding: 6px; box-shadow: var(--shadow); opacity: 0; animation: fadeUp .9s .35s var(--ease-out) forwards; }
-.hero-logo-band img { width: 100%; height: auto; }
 .hero-title{ font-family: var(--f-display); font-weight: 900; text-transform: uppercase; font-size: clamp(58px, 11vw, 180px); line-height: .84; margin: 0; color: var(--ink); }
 .hero-title .line { display: block; overflow: hidden; padding-top: .24em; margin-top: -.24em; padding-bottom: .03em; }
 .hero-title .reveal { display: block; width: fit-content; padding-top: .24em; margin-top: -.24em; transform: translateY(105%); opacity: 0; animation: reveal .95s var(--ease-out) forwards;
@@ -497,6 +495,8 @@ section { padding: clamp(80px, 10vw, 140px) var(--pad-x); position: relative; }
 [dir="rtl"] .product-page-title { font-size: clamp(38px, 5vw, 72px); line-height: 1.2; }
 [dir="rtl"] .product-card h3, [dir="rtl"] .pb-head h3, [dir="rtl"] .sector h3, [dir="rtl"] .doc-meta h3 { font-size: 26px; line-height: 1.3; }
 [dir="rtl"] .preloader-logo, [dir="rtl"] .nav-brand, [dir="rtl"] .doc-company strong { font-family: "Big Shoulders Display", sans-serif; }
+[dir="rtl"] .nav-brand .nav-brand-ar { font-family: "Alexandria", sans-serif; font-size: 18px; font-weight: 700; letter-spacing: 0; white-space: nowrap; }
+@media (max-width: 1280px) { [dir="rtl"] .nav-brand .nav-brand-ar { white-space: normal; max-width: 150px; font-size: 15px; line-height: 1.25; } }
 [dir="rtl"] .eyebrow, [dir="rtl"] .ct-label, [dir="rtl"] .pc-cat, [dir="rtl"] .stat p, [dir="rtl"] .hero-kicker,
 [dir="rtl"] .pill, [dir="rtl"] .footer-bottom, [dir="rtl"] .footer-mark, [dir="rtl"] .preloader-caption,
 [dir="rtl"] .spec-row > span, [dir="rtl"] .pb-spec, [dir="rtl"] .pb-unit, [dir="rtl"] .breadcrumb, [dir="rtl"] .sector-num,
