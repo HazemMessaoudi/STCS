@@ -322,8 +322,8 @@ const STCS_PRODUCTS = [
     unit: { fr: "unité", ar: "وحدة" },
     cartUnit: { fr: "unité(s)", ar: "وحدة" },
     tech: {
-      fr: [["Usage", "Fixer le grillage sur le fil de tension avec des agrafes"], ["Agrafes", "Boîte de 1200 agrafes"], ["Vente", "Pince à l'unité • agrafes à la boîte"]],
-      ar: [["الاستعمال", "تثبيت الشباك على سلك الشد بالأغراف"], ["الأغراف", "علبة فيها 1200 أغراف"], ["البيع", "البانسة بالقطعة • الأغراف بالعلبة"]]
+      fr: [["Usage", "Fixer le grillage sur le fil de tension avec des agrafes"], ["Agrafes", "Boîte de 1200 agrafes • une agrafe tous les 30 cm"], ["Vente", "Pince à l'unité • agrafes à la boîte"]],
+      ar: [["الاستعمال", "تثبيت الشباك على سلك الشد بالأغراف"], ["الأغراف", "علبة فيها 1200 أغراف • غرافة كل 30 صم"], ["البيع", "البانسة بالقطعة • الأغراف بالعلبة"]]
     },
     variants: [
       { id: "pa-1", cover: 1, price: 130, spec: { fr: "Pince agrafe • à l'unité", ar: "بانسة الأغراف • بالقطعة" }, option: { fr: "Pince Agrafe (unité)", ar: "بانسة الأغراف (قطعة)" } }
@@ -353,12 +353,12 @@ const STCS_PRODUCTS = [
     unit: { fr: "boîte", ar: "علبة" },
     cartUnit: { fr: "boîte(s)", ar: "علبة" },
     tech: {
-      fr: [["Type", "Agrafes pour pince agrafe"], ["Finition", "Galvanisé"], ["Conditionnement", "Boîte de 1200 agrafes"], ["Usage", "Fixer le grillage sur le fil de tension"], ["Vente", "À la boîte"]],
-      ar: [["النوع", "أغراف لبانسة الأغراف"], ["الطلاء", "مجلفن"], ["التعليب", "علبة فيها 1200 أغراف"], ["الاستعمال", "تثبيت الشباك على سلك الشد"], ["البيع", "بالعلبة"]]
+      fr: [["Type", "Agrafes pour pince agrafe"], ["Finition", "Galvanisé"], ["Conditionnement", "Boîte de 1200 agrafes"], ["Usage", "Fixer le grillage sur le fil de tension"], ["Espacement conseillé", "Une agrafe tous les 30 cm sur chaque rang"], ["Vente", "À la boîte"]],
+      ar: [["النوع", "أغراف لبانسة الأغراف"], ["الطلاء", "مجلفن"], ["التعليب", "علبة فيها 1200 أغراف"], ["الاستعمال", "تثبيت الشباك على سلك الشد"], ["المسافة المنصوح بها", "غرافة كل 30 صم على كل صف"], ["البيع", "بالعلبة"]]
     },
     howto: {
-      fr: "Boîtes = nombre d'agrafes nécessaires ÷ 1200, arrondi à la boîte supérieure. Le nombre d'agrafes dépend de l'espacement choisi entre deux agrafes sur chaque rang de fil de tension : agrafes ≈ périmètre × rangs ÷ espacement (m). Exemple : 100 m, 3 rangs, une agrafe tous les 30 cm → 100 × 3 ÷ 0,3 = 1000 agrafes → 1 boîte.",
-      ar: "عدد العلب = عدد الأغراف اللازمة ÷ 1200، ونزيدو للعلبة اللي بعدها. عدد الأغراف يتبع المسافة اللي تختارها بين غرافة وغرافة على كل صف من سلك الشد: الأغراف ≈ المحيط × الصفوف ÷ المسافة (م). مثال: 100 م، 3 صفوف، غرافة كل 30 صم ← 100 × 3 ÷ 0,3 = 1000 غرافة ← علبة وحدة."
+      fr: "Boîtes = nombre d'agrafes nécessaires ÷ 1200, arrondi à la boîte supérieure. Nous conseillons une agrafe tous les 30 cm sur chaque rang de fil de tension : agrafes ≈ périmètre × rangs ÷ espacement (m). Exemple : 100 m, 3 rangs, une agrafe tous les 30 cm → 100 × 3 ÷ 0,3 = 1000 agrafes → 1 boîte.",
+      ar: "عدد العلب = عدد الأغراف اللازمة ÷ 1200، ونزيدو للعلبة اللي بعدها. ننصحو بغرافة كل 30 صم على كل صف من سلك الشد: الأغراف ≈ المحيط × الصفوف ÷ المسافة (م). مثال: 100 م، 3 صفوف، غرافة كل 30 صم ← 100 × 3 ÷ 0,3 = 1000 غرافة ← علبة وحدة."
     },
     calc: {
       inputs: [
