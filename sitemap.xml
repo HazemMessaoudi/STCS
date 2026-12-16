@@ -43,6 +43,20 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.stcs.tn/grillage-double-torsion.html" />
   </url>
   <url>
+    <loc>https://www.stcs.tn/panneaux-rigides.html</loc>
+    <lastmod>2026-12-16</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.stcs.tn/panneaux-rigides.html" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.stcs.tn/panneaux-rigides-ar.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.stcs.tn/panneaux-rigides.html" />
+  </url>
+  <url>
+    <loc>https://www.stcs.tn/panneaux-rigides-ar.html</loc>
+    <lastmod>2026-12-16</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.stcs.tn/panneaux-rigides.html" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.stcs.tn/panneaux-rigides-ar.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.stcs.tn/panneaux-rigides.html" />
+  </url>
+  <url>
     <loc>https://www.stcs.tn/fil-barbele.html</loc>
     <lastmod>2026-12-16</lastmod>
     <xhtml:link rel="alternate" hreflang="fr" href="https://www.stcs.tn/fil-barbele.html" />
@@ -97,6 +111,20 @@
     <xhtml:link rel="alternate" hreflang="fr" href="https://www.stcs.tn/tiges-fil-galvanise.html" />
     <xhtml:link rel="alternate" hreflang="ar" href="https://www.stcs.tn/tiges-fil-galvanise-ar.html" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.stcs.tn/tiges-fil-galvanise.html" />
+  </url>
+  <url>
+    <loc>https://www.stcs.tn/poteaux-cloture.html</loc>
+    <lastmod>2026-12-16</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.stcs.tn/poteaux-cloture.html" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.stcs.tn/poteaux-cloture-ar.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.stcs.tn/poteaux-cloture.html" />
+  </url>
+  <url>
+    <loc>https://www.stcs.tn/poteaux-cloture-ar.html</loc>
+    <lastmod>2026-12-16</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.stcs.tn/poteaux-cloture.html" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.stcs.tn/poteaux-cloture-ar.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.stcs.tn/poteaux-cloture.html" />
   </url>
   <url>
     <loc>https://www.stcs.tn/tendeur-cloture.html</loc>

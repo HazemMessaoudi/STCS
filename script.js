@@ -415,7 +415,7 @@ function ajouterAuPanier(id, valeur, quantite) {
 function perimetreGrillage() {
   return panierDevis.reduce((p, a) => {
     const f = findVariant(a.id);
-    return f && f.product.cat === "grillages" && f.product.measure === "length" ? p + a.valeur : p;
+    return f && f.product.cat === "grillages" && f.product.measure === "length" && f.product.subcat !== "rigide" ? p + a.valeur : p;
   }, 0);
 }
 

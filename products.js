@@ -123,6 +123,50 @@ const STCS_PRODUCTS = [
     ]
   },
   {
+    id: "rigide",
+    slug: "panneaux-rigides",
+    intro: {
+      fr: "Les panneaux rigides en treillis soudé donnent une clôture nette et professionnelle, idéale pour les villas, les entreprises et les sites industriels. Chaque panneau couvre 2,5 m de longueur.",
+      ar: "ألواح السياج الصلبة الملحومة تعطي سياج نظيف ومهني، مناسب للفيلات والشركات والمواقع الصناعية. كل لوح يغطي 2,5 م من الطول."
+    },
+    points: {
+      fr: ["Panneaux de 2,5 m de long", "Hauteurs : 1,5 m et 2,0 m", "Fil de 4 mm", "Treillis soudé, aspect professionnel"],
+      ar: ["ألواح بطول 2,5 م", "الارتفاع: 1,5 م و2,0 م", "سلك 4 مم", "شبك ملحوم بمظهر مهني"]
+    },
+    cat: "grillages",
+    subcat: "rigide",
+    images: ["panneau-1", "panneau-2"],
+    measure: "length",
+    name: { fr: "Panneaux Rigides", ar: "ألواح سياج صلبة" },
+    group: { fr: "Panneaux Rigides", ar: "ألواح سياج صلبة" },
+    catLabel: { fr: "Catégorie : Grillage Rigide", ar: "صنف : شباك صلب" },
+    desc: {
+      fr: "Clôture moderne en treillis soudé, robuste et durable, à l'aspect professionnel. Panneaux de 2,5 m, en 1,5 m ou 2,0 m de haut.",
+      ar: "سياج عصري ملحوم، قوي ويدوم، بمظهر مهني. ألواح بطول 2,5 م، بارتفاع 1,5 م ولا 2,0 م."
+    },
+    unit: { fr: "panneau", ar: "لوح" },
+    cartUnit: { fr: "panneau(x)", ar: "لوح" },
+    tech: {
+      fr: [["Type", "Panneau rigide en treillis soudé"], ["Longueur d'un panneau", "2,5 m"], ["Hauteurs", "1,5 m • 2,0 m"], ["Diamètre du fil", "4 mm"], ["Poteaux conseillés", "1,6 m pour le panneau de 1,5 m • 2,1 m pour le panneau de 2,0 m"], ["Vente", "Au panneau"]],
+      ar: [["النوع", "لوح سياج صلب ملحوم"], ["طول اللوح", "2,5 م"], ["الارتفاع", "1,5 م • 2,0 م"], ["قطر السلك", "4 مم"], ["الأعمدة المنصوح بها", "1,6 م للوح 1,5 م • 2,1 م للوح 2,0 م"], ["البيع", "باللوح"]]
+    },
+    howto: {
+      fr: "Panneaux = longueur de clôture ÷ 2,5, arrondi au panneau supérieur. Poteaux = panneaux + 1 pour une ligne droite (pour une clôture fermée, autant de poteaux que de panneaux). Exemple : 50 m → 20 panneaux et 21 poteaux.",
+      ar: "عدد الألواح = طول السياج ÷ 2,5، ونزيدو للوح اللي بعدو. عدد الأعمدة = الألواح + 1 لخط مستقيم (لسياج مسكّر، نفس عدد الألواح). مثال: 50 م ← 20 لوح و21 عمود."
+    },
+    calc: {
+      inputs: [
+        { key: "l", label: { fr: "Longueur de clôture (m)", ar: "طول السياج (م)" }, def: 50 }
+      ],
+      qty: (v, x) => Math.ceil(x.l / v.cover),
+      valeur: (x, q) => x.l
+    },
+    variants: [
+      { id: "pr-1", cover: 2.5, price: 140, spec: { fr: "H : 1,5 m • L : 2,5 m • fil 4 mm", ar: "ارتفاع: 1,5 م • طول: 2,5 م • سلك 4 مم" }, option: { fr: "Panneau rigide (H 1,5 m / 4 mm)", ar: "لوح صلب (1,5 م / 4 مم)" } },
+      { id: "pr-2", cover: 2.5, price: 160, spec: { fr: "H : 2,0 m • L : 2,5 m • fil 4 mm", ar: "ارتفاع: 2,0 م • طول: 2,5 م • سلك 4 مم" }, option: { fr: "Panneau rigide (H 2,0 m / 4 mm)", ar: "لوح صلب (2,0 م / 4 مم)" } }
+    ]
+  },
+  {
     id: "barbele",
     slug: "fil-barbele",
     intro: {
@@ -313,6 +357,49 @@ const STCS_PRODUCTS = [
       { id: "tg-39-3", rod: 3, cover: 1, price: 2.1, spec: { fr: "Ø 3,9 mm · tige de 3 m", ar: "قطر 3,9 مم · قضيب 3 م" }, option: { fr: "Tige galvanisée 3,9 mm × 3 m", ar: "قضيب مجلفن 3,9 مم × 3 م" } },
       { id: "tg-49-2", rod: 2, cover: 1, price: 2.2, spec: { fr: "Ø 4,9 mm · tige de 2 m", ar: "قطر 4,9 مم · قضيب 2 م" }, option: { fr: "Tige galvanisée 4,9 mm × 2 m", ar: "قضيب مجلفن 4,9 مم × 2 م" } },
       { id: "tg-49-3", rod: 3, cover: 1, price: 3.25, spec: { fr: "Ø 4,9 mm · tige de 3 m", ar: "قطر 4,9 مم · قضيب 3 م" }, option: { fr: "Tige galvanisée 4,9 mm × 3 m", ar: "قضيب مجلفن 4,9 مم × 3 م" } }
+    ]
+  },
+  {
+    id: "poteaux",
+    slug: "poteaux-cloture",
+    intro: {
+      fr: "Poteaux pour clôture en panneaux rigides, en deux hauteurs : 1,6 m pour les panneaux de 1,5 m et 2,1 m pour les panneaux de 2,0 m. Vendus à l'unité.",
+      ar: "أعمدة لسياج الألواح الصلبة، في زوز ارتفاعات: 1,6 م للألواح 1,5 م و2,1 م للألواح 2,0 م. تتباع بالوحدة."
+    },
+    points: {
+      fr: ["Pour panneaux rigides", "Hauteurs : 1,6 m et 2,1 m", "Un poteau tous les 2,5 m", "Vendu à l'unité"],
+      ar: ["للألواح الصلبة", "الارتفاع: 1,6 م و2,1 م", "عمود كل 2,5 م", "يتباع بالوحدة"]
+    },
+    cat: "accessoires",
+    images: ["poteau-1"],
+    measure: "count",
+    name: { fr: "Poteaux de clôture", ar: "أعمدة السياج" },
+    group: { fr: "Accessoires (Pose)", ar: "إكسسوارات (تركيب)" },
+    catLabel: { fr: "Catégorie : Accessoires", ar: "صنف : إكسسوارات" },
+    desc: {
+      fr: "Poteaux pour panneaux rigides : 1,6 m (panneau de 1,5 m) et 2,1 m (panneau de 2,0 m). Un poteau tous les 2,5 m.",
+      ar: "أعمدة للألواح الصلبة: 1,6 م (لوح 1,5 م) و2,1 م (لوح 2,0 م). عمود كل 2,5 م."
+    },
+    unit: { fr: "poteau", ar: "عمود" },
+    cartUnit: { fr: "poteau(x)", ar: "عمود" },
+    tech: {
+      fr: [["Usage", "Clôture en panneaux rigides"], ["Hauteurs", "1,6 m • 2,1 m"], ["Poteau 1,6 m", "Pour panneau de 1,5 m"], ["Poteau 2,1 m", "Pour panneau de 2,0 m"], ["Espacement", "Un poteau tous les 2,5 m (longueur d'un panneau)"], ["Vente", "À l'unité"]],
+      ar: [["الاستعمال", "سياج بالألواح الصلبة"], ["الارتفاع", "1,6 م • 2,1 م"], ["عمود 1,6 م", "للوح 1,5 م"], ["عمود 2,1 م", "للوح 2,0 م"], ["المسافة", "عمود كل 2,5 م (طول اللوح)"], ["البيع", "بالوحدة"]]
+    },
+    howto: {
+      fr: "Poteaux = longueur de clôture ÷ 2,5, arrondi au supérieur, + 1 pour une ligne droite. Pour une clôture fermée (tout le tour du terrain), comptez autant de poteaux que de panneaux. Exemple : ligne droite de 50 m → 20 panneaux et 21 poteaux.",
+      ar: "عدد الأعمدة = طول السياج ÷ 2,5، ونزيدو للي بعدو، + 1 لخط مستقيم. لسياج مسكّر (دورة كاملة على الأرض)، احسب نفس عدد الألواح. مثال: خط مستقيم 50 م ← 20 لوح و21 عمود."
+    },
+    calc: {
+      inputs: [
+        { key: "l", label: { fr: "Longueur de clôture en ligne droite (m)", ar: "طول السياج في خط مستقيم (م)" }, def: 50 }
+      ],
+      qty: (v, x) => (x.l > 0 ? Math.ceil(x.l / 2.5) + 1 : 0),
+      valeur: (x, q) => q
+    },
+    variants: [
+      { id: "po-16", cover: 1, price: 60, spec: { fr: "Hauteur 1,6 m (panneau 1,5 m)", ar: "ارتفاع 1,6 م (لوح 1,5 م)" }, option: { fr: "Poteau 1,6 m", ar: "عمود 1,6 م" } },
+      { id: "po-21", cover: 1, price: 70, spec: { fr: "Hauteur 2,1 m (panneau 2,0 m)", ar: "ارتفاع 2,1 م (لوح 2,0 م)" }, option: { fr: "Poteau 2,1 m", ar: "عمود 2,1 م" } }
     ]
   },
   {
