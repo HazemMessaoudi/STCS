@@ -120,7 +120,8 @@ const GOUVERNORATS = [
 // Adresse de la fiche produit (ex. grillage-simple-torsion.html / grillage-simple-torsion-ar.html)
 const productPageUrl = (p) => `${p.slug}${LANG === "ar" ? "-ar" : ""}.html`;
 
-const formatPrice = (n) => String(n);
+// Prix en millimes (3 décimales) pour les produits marqués « millimes » (tiges : 0.800, 3.150…)
+const formatPrice = (n, p) => (p && p.millimes ? n.toFixed(3) : String(n));
 const formatTotal = (n) => n.toFixed(2) + " DT";
 
 // -----------------------------------------------------
@@ -233,7 +234,7 @@ function renderProductCard(p, { linkToPage = true } = {}) {
       el("div", { class: "spec-row" }, [
         el("span", { text: v.spec[LANG] }),
         el("div", { class: "spec-actions" }, [
-          el("strong", { class: "spec-price", text: `${formatPrice(v.price)} ${T.currency} / ${p.unit[LANG]}` }),
+          el("strong", { class: "spec-price", text: `${formatPrice(v.price, p)} ${T.currency} / ${p.unit[LANG]}` }),
           el("button", { type: "button", class: "spec-add", "data-variant": v.id, "aria-label": T.addToQuoteLabel(v.option[LANG]), text: T.addToQuote })
         ])
       ])
@@ -266,7 +267,7 @@ function renderPriceBoard(board) {
         ...p.variants.map((v) =>
           el("div", { class: "pb-row" }, [
             el("span", { class: "pb-spec", text: v.spec[LANG] }),
-            el("strong", { class: "pb-price", dir: "ltr" }, [formatPrice(v.price), el("small", { text: T.currency })])
+            el("strong", { class: "pb-price", dir: "ltr" }, [formatPrice(v.price, p), el("small", { text: T.currency })])
           ])
         )
       ])
@@ -282,7 +283,7 @@ function renderQuoteOptions(select) {
     const og = groups.get(label);
     p.variants.forEach((v) => {
       const perKg = p.measure === "weight" || p.measure === "count" ? ` / ${p.unit[LANG]}` : "";
-      og.appendChild(el("option", { value: v.id, text: `${v.option[LANG]} - ${formatPrice(v.price)} ${T.currency}${perKg}` }));
+      og.appendChild(el("option", { value: v.id, text: `${v.option[LANG]} - ${formatPrice(v.price, p)} ${T.currency}${perKg}` }));
     });
   });
   groups.forEach((og) => select.appendChild(og));
@@ -377,6 +378,7 @@ function renderCalc(box, p) {
       let extra = "";
       if (p.measure === "length" && v.cover > 1) extra = t.calcPerM((v.price / v.cover).toFixed(2));
       if (v.dia && typeof STCS_FIL_MPK === "function") extra = t.calcPerKg(STCS_FIL_MPK(v.dia).toFixed(1));
+      if (v.rod) extra = t.calcPerM((v.price / v.rod).toFixed(3));
       return `<tr>
         <td><strong>${v.spec[LANG]}</strong>${extra ? `<small>${extra}</small>` : ""}</td>
         <td class="calc-q">${q > 0 ? q + unit : "—"}</td>

@@ -256,6 +256,66 @@ const STCS_PRODUCTS = [
     ]
   },
   {
+    id: "tiges",
+    slug: "tiges-fil-galvanise",
+    millimes: true,
+    intro: {
+      fr: "Nous coupons le fil galvanisé en tiges à la longueur voulue, de 1 à 3 m, en quatre diamètres (2,4 • 2,7 • 3,9 • 4,9 mm). Le prix est donné à la tige, coupe comprise.",
+      ar: "نقصّو السلك المجلفن قضبان على الطول اللي تحبو، من 1 لـ 3 م، في أربعة أقطار (2,4 • 2,7 • 3,9 • 4,9 مم). السوم بالقضيب، والقص داخل فيه."
+    },
+    points: {
+      fr: ["Fil galvanisé coupé en tiges", "Diamètres : 2,4 • 2,7 • 3,9 • 4,9 mm", "Longueurs : 1 • 1,5 • 2 • 2,5 • 3 m", "Prix à la tige, coupe comprise"],
+      ar: ["سلك مجلفن مقصوص قضبان", "الأقطار: 2,4 • 2,7 • 3,9 • 4,9 مم", "الأطوال: 1 • 1,5 • 2 • 2,5 • 3 م", "السوم بالقضيب، والقص داخل فيه"]
+    },
+    cat: "accessoires",
+    images: ["tiges-galvanisees-1", "tiges-galvanisees-2"],
+    measure: "count",
+    name: { fr: "Tiges en fil galvanisé", ar: "قضبان سلك مجلفن" },
+    group: { fr: "Accessoires (Fils)", ar: "إكسسوارات (أسلاك)" },
+    catLabel: { fr: "Catégorie : Accessoires", ar: "صنف : إكسسوارات" },
+    desc: {
+      fr: "Fil galvanisé coupé en tiges de 1 à 3 m, en 2,4 / 2,7 / 3,9 / 4,9 mm. Prix à la tige, coupe comprise.",
+      ar: "سلك مجلفن مقصوص قضبان من 1 لـ 3 م، في 2,4 / 2,7 / 3,9 / 4,9 مم. السوم بالقضيب، والقص داخل فيه."
+    },
+    unit: { fr: "tige", ar: "قضيب" },
+    cartUnit: { fr: "tige(s)", ar: "قضيب" },
+    tech: {
+      fr: [["Produit", "Tiges en fil galvanisé, coupées à la longueur"], ["Diamètres", "2,4 • 2,7 • 3,9 • 4,9 mm"], ["Longueurs", "1 • 1,5 • 2 • 2,5 • 3 m"],
+        ["Ø 2,4 mm", "1 m : 0,550 • 1,5 m : 0,650 • 2 m : 0,800 • 2,5 m : 0,900 • 3 m : 1,000 DT"],
+        ["Ø 2,7 mm", "1 m : 0,600 • 1,5 m : 0,750 • 2 m : 0,900 • 2,5 m : 1,050 • 3 m : 1,200 DT"],
+        ["Ø 3,9 mm", "1 m : 0,900 • 1,5 m : 1,200 • 2 m : 1,500 • 2,5 m : 1,800 • 3 m : 2,100 DT"],
+        ["Ø 4,9 mm", "1 m : 1,250 • 1,5 m : 1,750 • 2 m : 2,200 • 2,5 m : 2,700 • 3 m : 3,150 DT"],
+        ["Vente", "À la tige, coupe comprise"], ["Autre longueur", "Sur demande : demandez un devis"]],
+      ar: [["المنتوج", "قضبان سلك مجلفن مقصوصة على الطول"], ["الأقطار", "2,4 • 2,7 • 3,9 • 4,9 مم"], ["الأطوال", "1 • 1,5 • 2 • 2,5 • 3 م"],
+        ["قطر 2,4 مم", "1 م: 0,550 • 1,5 م: 0,650 • 2 م: 0,800 • 2,5 م: 0,900 • 3 م: 1,000 د.ت"],
+        ["قطر 2,7 مم", "1 م: 0,600 • 1,5 م: 0,750 • 2 م: 0,900 • 2,5 م: 1,050 • 3 م: 1,200 د.ت"],
+        ["قطر 3,9 مم", "1 م: 0,900 • 1,5 م: 1,200 • 2 م: 1,500 • 2,5 م: 1,800 • 3 م: 2,100 د.ت"],
+        ["قطر 4,9 مم", "1 م: 1,250 • 1,5 م: 1,750 • 2 م: 2,200 • 2,5 م: 2,700 • 3 م: 3,150 د.ت"],
+        ["البيع", "بالقضيب، والقص داخل في السوم"], ["طول آخر", "حسب الطلب: اطلب تسعيرة"]]
+    },
+    howto: {
+      fr: "Prix total = nombre de tiges × prix d'une tige. Plus la tige est courte, plus le prix au mètre est élevé, car chaque tige demande une coupe. Exemple : 1000 tiges de 2 m en 3,9 mm = 1000 × 1,500 = 1 500 DT.",
+      ar: "السوم الجملي = عدد القضبان × سوم القضيب. كل ما يكون القضيب أقصر، يغلى سوم المتر، خاطر كل قضيب يستحق قصّة. مثال: 1000 قضيب بـ 2 م في 3,9 مم = 1000 × 1,500 = 1500 د.ت."
+    },
+    calc: {
+      inputs: [
+        { key: "n", label: { fr: "Nombre de tiges", ar: "عدد القضبان" }, def: 100, step: 1 }
+      ],
+      qty: (v, x) => Math.ceil(x.n),
+      valeur: (x, q) => q
+    },
+    variants: [
+      { id: "tg-24-2", rod: 2, cover: 1, price: 0.8, spec: { fr: "Ø 2,4 mm · tige de 2 m", ar: "قطر 2,4 مم · قضيب 2 م" }, option: { fr: "Tige galvanisée 2,4 mm × 2 m", ar: "قضيب مجلفن 2,4 مم × 2 م" } },
+      { id: "tg-24-3", rod: 3, cover: 1, price: 1.0, spec: { fr: "Ø 2,4 mm · tige de 3 m", ar: "قطر 2,4 مم · قضيب 3 م" }, option: { fr: "Tige galvanisée 2,4 mm × 3 m", ar: "قضيب مجلفن 2,4 مم × 3 م" } },
+      { id: "tg-27-2", rod: 2, cover: 1, price: 0.9, spec: { fr: "Ø 2,7 mm · tige de 2 m", ar: "قطر 2,7 مم · قضيب 2 م" }, option: { fr: "Tige galvanisée 2,7 mm × 2 m", ar: "قضيب مجلفن 2,7 مم × 2 م" } },
+      { id: "tg-27-3", rod: 3, cover: 1, price: 1.2, spec: { fr: "Ø 2,7 mm · tige de 3 m", ar: "قطر 2,7 مم · قضيب 3 م" }, option: { fr: "Tige galvanisée 2,7 mm × 3 m", ar: "قضيب مجلفن 2,7 مم × 3 م" } },
+      { id: "tg-39-2", rod: 2, cover: 1, price: 1.5, spec: { fr: "Ø 3,9 mm · tige de 2 m", ar: "قطر 3,9 مم · قضيب 2 م" }, option: { fr: "Tige galvanisée 3,9 mm × 2 m", ar: "قضيب مجلفن 3,9 مم × 2 م" } },
+      { id: "tg-39-3", rod: 3, cover: 1, price: 2.1, spec: { fr: "Ø 3,9 mm · tige de 3 m", ar: "قطر 3,9 مم · قضيب 3 م" }, option: { fr: "Tige galvanisée 3,9 mm × 3 m", ar: "قضيب مجلفن 3,9 مم × 3 م" } },
+      { id: "tg-49-2", rod: 2, cover: 1, price: 2.2, spec: { fr: "Ø 4,9 mm · tige de 2 m", ar: "قطر 4,9 مم · قضيب 2 م" }, option: { fr: "Tige galvanisée 4,9 mm × 2 m", ar: "قضيب مجلفن 4,9 مم × 2 م" } },
+      { id: "tg-49-3", rod: 3, cover: 1, price: 3.15, spec: { fr: "Ø 4,9 mm · tige de 3 m", ar: "قطر 4,9 مم · قضيب 3 م" }, option: { fr: "Tige galvanisée 4,9 mm × 3 m", ar: "قضيب مجلفن 4,9 مم × 3 م" } }
+    ]
+  },
+  {
     id: "tendeur",
     slug: "tendeur-cloture",
     intro: {
